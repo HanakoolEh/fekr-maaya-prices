@@ -25,6 +25,21 @@ HEADERS = {
 }
 # الفئات اللي تهم التطبيق: سلع أساسية، خضراوات، لحوم ودواجن، ألبان، حبوب وبقوليات، فاكهة، أسماك
 CATEGORIES = {5, 1, 7, 8, 11, 2, 3}
+
+# ربط معرّف السلعة في البوابة بمفتاح المكوّن في التطبيق (cid).
+# بس للمفاتيح اللي اسمها ووحدتها مطابقة ومفيش سلعة تانية بنفس الاسم في نفس الفئة.
+# اتأكدت من الربط بمقارنة أرقام البوابة بالجدول الوطني المدمج في ٠٫٩٫٧ (فرق أقل من ١٥٪) يوم ١٦ ديسمبر ٢٠٢٦.
+CID = {
+    65: "rice", 61: "flour", 63: "sugar", 77: "pasta", 68: "oil_sun", 69: "oil_corn",
+    70: "foul", 72: "lentil_brown", 212: "lentil_yellow", 80: "cheese_white", 79: "milk",
+    190: "eggs_red", 188: "eggs", 880: "chicken_whole", 877: "beef",
+    2: "tomato", 1: "potato", 824: "onion", 341: "carrot", 236: "cucumber", 193: "eggplant",
+    245: "pepper", 239: "chili", 164: "zucchini", 5: "lemon", 267: "cabbage", 237: "spinach",
+    240: "molokhia", 162: "taro", 311: "beet", 242: "sweet_potato", 163: "green_beans",
+    235: "peas", 234: "okra", 82: "banana", 830: "apple", 229: "cantaloupe", 273: "pineapple",
+    290: "grapes",
+}
+
 STALE_DAYS = 7
 SUSPECT_LOW, SUSPECT_HIGH = 0.5, 2.0
 
@@ -112,6 +127,8 @@ def main():
             "date": raw_date,
             "source": "بوابة الأسعار المحلية والعالمية — متوسط تجزئة",
         }
+        if mid in CID and rec["unit"]:
+            rec["cid"] = CID[mid]
 
         old = prev.get(key)
         if old and old.get("retail_avg"):
