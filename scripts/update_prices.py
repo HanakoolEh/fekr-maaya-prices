@@ -41,10 +41,14 @@ CID = {
 }
 
 STALE_DAYS = 7
+DELAY = 2.5
+MAX_SECONDS = int(os.environ.get("PRICE_MAX_SECONDS", "600"))
+# الوحدة المتوقعة لكل مكوّن — لو البوابة غيّرت الوحدة بنرفض الرقم
+UNITS = {k: ("لتر" if k in ("oil_sun", "oil_corn", "milk") else "بيضة" if k in ("eggs", "eggs_red") else "كيلو") for k in set(CID.values())}
 SUSPECT_LOW, SUSPECT_HIGH = 0.5, 2.0
 
 
-def get(path, timeout=40, attempts=3, backoff=(15, 45, 120)):
+def get(path, timeout=30, attempts=2, backoff=(8, 20)):
     """طلب واحد مع إعادة محاولة. البوابة بترفض الطلبات المتكررة بسرعة (400)، فبنهدّي بين المحاولات."""
     last = None
     for i in range(attempts):
@@ -61,26 +65,6 @@ def get(path, timeout=40, attempts=3, backoff=(15, 45, 120)):
 
 def main():
     now = datetime.now(timezone.utc)
-    try:
-        cats = get("/PricesData/GetMainIndicatorsPerGeneralIndicator")
-    except Exception as e:
-        # البوابة واقفة أو بترفض الطلبات دلوقتي: الملف القديم بيفضل زي ما هو
-        print("::warning::فشل قراءة قايمة السلع من البوابة: %s" % e, file=sys.stderr)
-        print("مش هلمس prices.json النهاردة.")
-        return 0 if os.path.exists(OUT) else 1
-
-    ids = {}
-    for c in cats:
-        if c.get("generalIndicatorId") not in CATEGORIES:
-            continue
-        for m in c.get("mainIndicators", []):
-            mid = m.get("id")
-            if mid and mid not in ids:
-                ids[mid] = {
-                    "name": (m.get("name") or "").strip(),
-                    "name_en": (m.get("nameE") or "").strip(),
-                    "category": c.get("generalIndicator"),
-                }
 
     prev = {}
     doc = {}
@@ -89,25 +73,40 @@ def main():
             doc = json.load(f)
         prev = ((doc.get("national") or {}).get("items") or {})
 
-    items, problems = {}, []
-    for mid, meta in sorted(ids.items()):
+    items, problems, fails_in_a_row = {}, [], 0
+    started = time.time()
+    for mid in sorted(CID):
+        if time.time() - started > MAX_SECONDS:
+            problems.append("وصلنا لحد الوقت المسموح — باقي السلع اتخطّت والملف القديم بيفضل")
+            break
         key = str(mid)
+        if fails_in_a_row >= 3:
+            problems.append("وقفنا بعد 3 محاولات فاشلة ورا بعض — الملف القديم بيفضل زي ما هو")
+            break
         try:
             info = get("/Prices/GetSubIndicatorInfo/%d" % mid)
-        except Exception:
-            info = {}
-        try:
+            time.sleep(DELAY)
             live = get("/PricesData/GetMainIndicatorData/%d" % mid)
+            fails_in_a_row = 0
         except Exception as e:
-            problems.append("%s (%s): %s" % (key, meta["name"], e))
+            fails_in_a_row += 1
+            problems.append("%s: %s" % (key, e))
+            if key in prev:
+                items[key] = prev[key]
+            continue
+        time.sleep(DELAY)
+
+        unit = (info.get("unitName") or "").strip()
+        name = (info.get("subIndicatorName") or "").strip()
+        if unit and UNITS.get(CID[mid]) and unit != UNITS[CID[mid]]:
+            problems.append("%s (%s): الوحدة اتغيرت (%s) — اتخطّى" % (key, name, unit))
             if key in prev:
                 items[key] = prev[key]
             continue
 
         retail = live.get("retailAvgPrice") or 0
-        if retail <= 0:
-            retail = (info.get("avgPrice") or 0)
-        if retail <= 0:
+        if retail <= 0:  # مفيش سعر تجزئة النهاردة → منكتبش رقم من مصدر تاني
+
             if key in prev:
                 items[key] = prev[key]
             continue
@@ -119,16 +118,13 @@ def main():
             d = None
 
         rec = {
-            "name": meta["name"],
-            "name_en": meta["name_en"],
-            "category": meta["category"],
-            "unit": (info.get("unitName") or "").strip(),
+            "cid": CID[mid],
+            "name": name,
+            "unit": unit,
             "retail_avg": round(float(retail), 2),
             "date": raw_date,
             "source": "بوابة الأسعار المحلية والعالمية — متوسط تجزئة",
         }
-        if mid in CID and rec["unit"]:
-            rec["cid"] = CID[mid]
 
         old = prev.get(key)
         if old and old.get("retail_avg"):
@@ -139,7 +135,7 @@ def main():
                 rec["suspect_new"] = round(float(retail), 2)
                 rec["suspect_date"] = raw_date
                 problems.append("%s (%s): تغيّر مش منطقي %s ← %s، احتفظت بالقديم" %
-                                (key, meta["name"], old["retail_avg"], retail))
+                                (key, name, old["retail_avg"], retail))
 
         if d and (now.date() - d) > timedelta(days=STALE_DAYS):
             rec["stale"] = True
@@ -176,8 +172,8 @@ def main():
           (len(items), doc["national"]["generated_at"], len(doc["govs"])))
     if problems:
         print("ملاحظات (%d):" % len(problems))
-        for p in problems[:15]:
-            print("  -", p)
+        for pr in problems[:15]:
+            print("  -", pr)
     return 0
 
 
