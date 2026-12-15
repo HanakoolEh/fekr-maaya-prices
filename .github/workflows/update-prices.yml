@@ -1,0 +1,43 @@
+name: تحديث الأسعار
+
+on:
+  schedule:
+    # ٤:٠٠ UTC = ٦:٠٠ ص بتوقيت القاهرة
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: قراءة أسعار البوابة وتحديث prices.json
+        run: python3 scripts/update_prices.py
+
+      - name: التأكد إن الملف JSON سليم
+        run: python3 -c "import json;d=json.load(open('prices.json',encoding='utf-8'));print('govs',len(d['govs']),'national',len(d['national']['items']))"
+
+      - name: الحفظ
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add prices.json
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير النهاردة"
+          else
+            git commit -m "تحديث الأسعار $(date -u +%Y-%m-%d)"
+            git push
+          fi
