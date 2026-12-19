@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18",
+ "generated_at": "2026-12-19",
  "govs": {
   "البحيرة": {
    "changes": {},
@@ -94,12 +94,13 @@
    }
   },
   "كفر الشيخ": {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "type": "غير محدد",
    "src": "youm7.com",
-   "url": "https://www.youm7.com/story/2026/12/17/%D8%A7%D9%84%D8%B7%D9%85%D8%A7%D8%B7%D9%85-%D8%A8%D9%8020-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D9%88%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%81%D8%A7%D9%83%D9%87%D8%A9-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3/7658864",
+   "url": "https://www.youm7.com/story/2026/12/18/%D8%A7%D9%84%D8%B7%D9%85%D8%A7%D8%B7%D9%85-%D9%88%D8%A7%D9%84%D9%8A%D9%88%D8%B3%D9%81%D9%8A-%D8%A8%D9%8020-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D9%88%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%81%D8%A7%D9%83%D9%87%D8%A9-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/7659870",
    "items": {
     "tomato": 20.0,
+    "mandarin": 20.0,
     "zucchini": 30.0,
     "eggplant": 30.0,
     "cucumber": 25.0,
@@ -107,7 +108,6 @@
     "lemon": 50.0,
     "carrot": 22.0,
     "orange": 20.0,
-    "mandarin": 20.0,
     "pear": 50.0,
     "banana": 45.0,
     "apple": 85.0,
@@ -117,22 +117,22 @@
     "guava": 25.0
    },
    "dates": {
-    "tomato": "2026-12-17",
-    "zucchini": "2026-12-17",
-    "eggplant": "2026-12-17",
-    "cucumber": "2026-12-17",
-    "potato": "2026-12-17",
-    "lemon": "2026-12-17",
-    "carrot": "2026-12-17",
-    "orange": "2026-12-17",
-    "mandarin": "2026-12-17",
-    "pear": "2026-12-17",
-    "banana": "2026-12-17",
-    "apple": "2026-12-17",
-    "pineapple": "2026-12-17",
-    "grapes": "2026-12-17",
-    "mango": "2026-12-17",
-    "guava": "2026-12-17"
+    "tomato": "2026-12-18",
+    "mandarin": "2026-12-18",
+    "zucchini": "2026-12-18",
+    "eggplant": "2026-12-18",
+    "cucumber": "2026-12-18",
+    "potato": "2026-12-18",
+    "lemon": "2026-12-18",
+    "carrot": "2026-12-18",
+    "orange": "2026-12-18",
+    "pear": "2026-12-18",
+    "banana": "2026-12-18",
+    "apple": "2026-12-18",
+    "pineapple": "2026-12-18",
+    "grapes": "2026-12-18",
+    "mango": "2026-12-18",
+    "guava": "2026-12-18"
    },
    "changes": {}
   },
@@ -178,105 +178,159 @@
    "url": "https://www.alnaharegypt.com/1208733"
   },
   "القليوبية": {
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "type": "غير محدد",
-   "src": "almasryalyoum.com",
-   "url": "https://www.almasryalyoum.com/news/details/4438768",
+   "src": "youm7.com",
+   "url": "https://www.youm7.com/story/2026/12/18/%D8%A7%D9%84%D8%B7%D9%85%D8%A7%D8%B7%D9%85-%D8%A8%D9%83%D8%A7%D9%85-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1-%D8%A8%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7%D9%84%D9%82%D9%84%D9%8A%D9%88%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-18-%E2%80%93/7659869",
    "items": {
-    "tomato": 17.5,
+    "tomato": 13.0,
     "potato": 20.0,
-    "onion": 25.0,
-    "carrot": 14.0,
-    "cucumber": 17.5,
+    "onion": 24.0,
+    "carrot": 12.0,
+    "cucumber": 26.0,
     "lemon": 30.0,
-    "eggplant": 15.0,
-    "zucchini": 30.0,
-    "taro": 20.0,
-    "green_beans": 30.0,
-    "orange": 15.0,
-    "cantaloupe": 20.0,
-    "apple": 65.0,
-    "sugar": 55.0,
-    "strawberry": 35.0,
-    "pomegranate": 40.0,
-    "guava": 25.0,
-    "grapes": 50.0,
-    "persimmon": 30.0,
-    "banana": 30.0
+    "eggplant": 20.0,
+    "zucchini": 31.0,
+    "beet": 15.0,
+    "chili": 16.0,
+    "pepper": 18.0,
+    "cabbage": 30.0,
+    "molokhia": 20.0,
+    "olives": 50.0,
+    "sweet_potato": 8.0,
+    "taro": 23.0,
+    "spinach": 17.0,
+    "green_beans": 40.0
    },
    "dates": {
-    "tomato": "2026-12-15",
-    "potato": "2026-12-15",
-    "onion": "2026-12-15",
-    "carrot": "2026-12-15",
-    "cucumber": "2026-12-15",
-    "lemon": "2026-12-15",
-    "eggplant": "2026-12-15",
-    "zucchini": "2026-12-15",
-    "taro": "2026-12-15",
-    "green_beans": "2026-12-15",
-    "orange": "2026-12-15",
-    "cantaloupe": "2026-12-15",
-    "apple": "2026-12-15",
-    "sugar": "2026-12-15",
-    "strawberry": "2026-12-15",
-    "pomegranate": "2026-12-15",
-    "guava": "2026-12-15",
-    "grapes": "2026-12-15",
-    "persimmon": "2026-12-15",
-    "banana": "2026-12-15"
+    "tomato": "2026-12-18",
+    "potato": "2026-12-18",
+    "onion": "2026-12-18",
+    "carrot": "2026-12-18",
+    "cucumber": "2026-12-18",
+    "lemon": "2026-12-18",
+    "eggplant": "2026-12-18",
+    "zucchini": "2026-12-18",
+    "beet": "2026-12-18",
+    "chili": "2026-12-18",
+    "pepper": "2026-12-18",
+    "cabbage": "2026-12-18",
+    "molokhia": "2026-12-18",
+    "olives": "2026-12-18",
+    "sweet_potato": "2026-12-18",
+    "taro": "2026-12-18",
+    "spinach": "2026-12-18",
+    "green_beans": "2026-12-18"
    },
    "changes": {
     "tomato": {
-     "from": 10,
-     "to": 17.5,
-     "date": "2026-12-15"
+     "from": 17.5,
+     "to": 13.0,
+     "date": "2026-12-18"
     },
-    "potato": {
-     "from": 25,
-     "to": 20.0,
-     "date": "2026-12-15"
+    "onion": {
+     "from": 25.0,
+     "to": 24.0,
+     "date": "2026-12-18"
+    },
+    "carrot": {
+     "from": 14.0,
+     "to": 12.0,
+     "date": "2026-12-18"
     },
     "cucumber": {
-     "from": 22,
-     "to": 17.5,
-     "date": "2026-12-15"
+     "from": 17.5,
+     "to": 26.0,
+     "date": "2026-12-18"
+    },
+    "eggplant": {
+     "from": 15.0,
+     "to": 20.0,
+     "date": "2026-12-18"
     },
     "zucchini": {
-     "from": 27,
-     "to": 30.0,
-     "date": "2026-12-15"
+     "from": 30.0,
+     "to": 31.0,
+     "date": "2026-12-18"
+    },
+    "taro": {
+     "from": 20.0,
+     "to": 23.0,
+     "date": "2026-12-18"
     },
     "green_beans": {
-     "from": 32,
-     "to": 30.0,
-     "date": "2026-12-15"
+     "from": 30.0,
+     "to": 40.0,
+     "date": "2026-12-18"
     }
    }
   },
   "المنيا": {
-   "changes": {},
-   "date": "2026-12-14",
-   "items": {
-    "cucumber": 6,
-    "eggplant": 10,
-    "garlic": 50,
-    "green_beans": 25,
-    "lemon": 30,
-    "molokhia": 25,
-    "okra": 60,
-    "onion": 20,
-    "pepper": 20,
-    "potato": 25,
-    "sweet_potato": 6,
-    "taro": 30,
-    "tomato": 12.5,
-    "vine_leaves": 80,
-    "zucchini": 20
-   },
-   "src": "اليوم السابع — أسواق المنيا",
+   "date": "2026-12-18",
    "type": "غير محدد",
-   "url": "https://www.youm7.com/story/2026/12/14/7654645"
+   "src": "almasryalyoum.com",
+   "url": "https://www.almasryalyoum.com/news/details/4441451",
+   "items": {
+    "potato": 20.0,
+    "green_beans": 30.0,
+    "molokhia": 30.0,
+    "tomato": 15.0,
+    "peas": 40.0,
+    "zucchini": 20.0,
+    "onion": 40.0,
+    "garlic": 20.0,
+    "cucumber": 20.0,
+    "carrot": 15.0
+   },
+   "dates": {
+    "potato": "2026-12-18",
+    "green_beans": "2026-12-18",
+    "molokhia": "2026-12-18",
+    "tomato": "2026-12-18",
+    "peas": "2026-12-18",
+    "zucchini": "2026-12-18",
+    "onion": "2026-12-18",
+    "garlic": "2026-12-18",
+    "cucumber": "2026-12-18",
+    "carrot": "2026-12-18"
+   },
+   "changes": {
+    "potato": {
+     "from": 25,
+     "to": 20.0,
+     "date": "2026-12-18"
+    },
+    "green_beans": {
+     "from": 25,
+     "to": 30.0,
+     "date": "2026-12-18"
+    },
+    "molokhia": {
+     "from": 25,
+     "to": 30.0,
+     "date": "2026-12-18"
+    },
+    "tomato": {
+     "from": 12.5,
+     "to": 15.0,
+     "date": "2026-12-18"
+    },
+    "onion": {
+     "from": 20,
+     "to": 40.0,
+     "date": "2026-12-18"
+    },
+    "garlic": {
+     "from": 50,
+     "to": 20.0,
+     "date": "2026-12-18"
+    },
+    "cucumber": {
+     "from": 6,
+     "to": 20.0,
+     "date": "2026-12-18"
+    }
+   }
   },
   "بني سويف": {
    "changes": {},
@@ -411,37 +465,76 @@
    }
   },
   "الأقصر": {
-   "changes": {},
-   "date": "2026-12-14",
-   "items": {
-    "banana": 30,
-    "beet": 30,
-    "cabbage": 40,
-    "carrot": 20,
-    "chili": 20,
-    "corn": 50,
-    "cucumber": 25,
-    "dates": 30,
-    "eggplant": 15,
-    "garlic": 50,
-    "grapes": 25,
-    "green_beans": 40,
-    "guava": 25,
-    "lemon": 40,
-    "mandarin": 30,
-    "onion": 30,
-    "peas": 60,
-    "pepper": 15,
-    "potato": 32.5,
-    "spinach": 30,
-    "sweet_potato": 20,
-    "taro": 30,
-    "tomato": 22.5,
-    "zucchini": 25
-   },
-   "src": "المصري اليوم — أسواق الأقصر",
+   "date": "2026-12-18",
    "type": "غير محدد",
-   "url": "https://www.almasryalyoum.com/news/details/4437606"
+   "src": "almasryalyoum.com",
+   "url": "https://www.almasryalyoum.com/news/details/4441509",
+   "items": {
+    "tomato": 17.5,
+    "potato": 27.5,
+    "cabbage": 40.0,
+    "cucumber": 25.0,
+    "lemon": 40.0,
+    "onion": 30.0,
+    "carrot": 20.0,
+    "zucchini": 25.0,
+    "green_beans": 40.0,
+    "peas": 60.0,
+    "spinach": 30.0,
+    "taro": 30.0,
+    "eggplant": 15.0,
+    "pepper": 15.0,
+    "beet": 30.0,
+    "banana": 30.0,
+    "guava": 25.0,
+    "dates": 30.0,
+    "grapes": 25.0,
+    "mandarin": 30.0,
+    "strawberry": 100.0,
+    "orange": 25.0,
+    "pomegranate": 50.0,
+    "persimmon": 50.0,
+    "apple": 150.0
+   },
+   "dates": {
+    "tomato": "2026-12-18",
+    "potato": "2026-12-18",
+    "cabbage": "2026-12-18",
+    "cucumber": "2026-12-18",
+    "lemon": "2026-12-18",
+    "onion": "2026-12-18",
+    "carrot": "2026-12-18",
+    "zucchini": "2026-12-18",
+    "green_beans": "2026-12-18",
+    "peas": "2026-12-18",
+    "spinach": "2026-12-18",
+    "taro": "2026-12-18",
+    "eggplant": "2026-12-18",
+    "pepper": "2026-12-18",
+    "beet": "2026-12-18",
+    "banana": "2026-12-18",
+    "guava": "2026-12-18",
+    "dates": "2026-12-18",
+    "grapes": "2026-12-18",
+    "mandarin": "2026-12-18",
+    "strawberry": "2026-12-18",
+    "orange": "2026-12-18",
+    "pomegranate": "2026-12-18",
+    "persimmon": "2026-12-18",
+    "apple": "2026-12-18"
+   },
+   "changes": {
+    "tomato": {
+     "from": 22.5,
+     "to": 17.5,
+     "date": "2026-12-18"
+    },
+    "potato": {
+     "from": 32.5,
+     "to": 27.5,
+     "date": "2026-12-18"
+    }
+   }
   },
   "أسوان": {
    "changes": {},
@@ -494,15 +587,15 @@
  "stale_sources": {
   "الفيوم": {
    "date": "2026-12-01",
-   "age_days": 17
+   "age_days": 18
   },
   "دمياط": {
    "date": "2026-12-06",
-   "age_days": 12
+   "age_days": 13
   },
   "أسوان": {
    "date": "2026-12-06",
-   "age_days": 12
+   "age_days": 13
   }
  }
 }
