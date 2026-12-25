@@ -1,32 +1,6 @@
 {
  "generated_at": "2026-12-25",
  "govs": {
-  "البحيرة": {
-   "changes": {},
-   "date": "2026-12-14",
-   "items": {
-    "apple": 70,
-    "banana": 32.5,
-    "carrot": 12.5,
-    "chili": 17.5,
-    "cucumber": 17.5,
-    "eggplant": 12.5,
-    "guava": 22.5,
-    "lemon": 25,
-    "mandarin": 17.5,
-    "onion": 22.5,
-    "orange": 32.5,
-    "pepper": 13.5,
-    "potato": 22.5,
-    "strawberry": 32.5,
-    "taro": 22.5,
-    "tomato": 17.5,
-    "zucchini": 12.5
-   },
-   "src": "بوابة الأهرام — أسواق البحيرة",
-   "type": "غير محدد",
-   "url": "https://marsad.app/news/6b1f9b4bba000d297f06b7d1/"
-  },
   "الغربية": {
    "date": "2026-12-19",
    "type": "تجزئة",
@@ -83,139 +57,6 @@
      "from": 35,
      "to": 30.0,
      "date": "2026-12-19"
-    }
-   }
-  },
-  "المنوفية": {
-   "date": "2026-12-25",
-   "type": "غير محدد",
-   "src": "youm7.com",
-   "url": "https://www.youm7.com/story/2026/12/25/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A7%D9%88%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%81%D8%A7%D9%83%D9%87%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-25-12-2026-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D9%88%D9%81%D9%8A%D8%A9/7668053",
-   "items": {
-    "tomato": 25.0,
-    "cucumber": 30.0,
-    "chili": 20.0,
-    "eggplant": 20.0,
-    "zucchini": 25.0,
-    "orange": 20.0,
-    "banana": 35.0,
-    "mandarin": 25.0,
-    "lemon": 50.0,
-    "apple": 60.0
-   },
-   "dates": {
-    "tomato": "2026-12-25",
-    "cucumber": "2026-12-25",
-    "chili": "2026-12-25",
-    "eggplant": "2026-12-25",
-    "zucchini": "2026-12-25",
-    "orange": "2026-12-25",
-    "banana": "2026-12-25",
-    "mandarin": "2026-12-25",
-    "lemon": "2026-12-25",
-    "apple": "2026-12-25"
-   },
-   "changes": {
-    "tomato": {
-     "from": 20,
-     "to": 25.0,
-     "date": "2026-12-15"
-    },
-    "orange": {
-     "from": 18.0,
-     "to": 20.0,
-     "date": "2026-12-19"
-    },
-    "lemon": {
-     "from": 40.0,
-     "to": 50.0,
-     "date": "2026-12-20"
-    },
-    "apple": {
-     "from": 70.0,
-     "to": 60.0,
-     "date": "2026-12-25"
-    },
-    "cucumber": {
-     "from": 25.0,
-     "to": 30.0,
-     "date": "2026-12-19"
-    },
-    "zucchini": {
-     "from": 30.0,
-     "to": 25.0,
-     "date": "2026-12-25"
-    },
-    "banana": {
-     "from": 30.0,
-     "to": 35.0,
-     "date": "2026-12-18"
-    },
-    "chili": {
-     "from": 15.0,
-     "to": 20.0,
-     "date": "2026-12-25"
-    },
-    "eggplant": {
-     "from": 15.0,
-     "to": 20.0,
-     "date": "2026-12-25"
-    }
-   }
-  },
-  "كفر الشيخ": {
-   "date": "2026-12-23",
-   "type": "غير محدد",
-   "src": "youm7.com",
-   "url": "https://www.youm7.com/story/2026/12/23/%D8%A7%D9%84%D8%B7%D9%85%D8%A7%D8%B7%D9%85-%D8%A8%D9%8030-%D8%AC%D9%86%D9%8A%D9%87%D8%A7%D9%8B-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D9%88%D8%A7%D8%AA-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-23-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1/7665533",
-   "items": {
-    "tomato": 30.0,
-    "zucchini": 30.0,
-    "eggplant": 30.0,
-    "chili": 32.0,
-    "cucumber": 25.0,
-    "potato": 40.0,
-    "lemon": 50.0,
-    "carrot": 22.0,
-    "orange": 20.0,
-    "mandarin": 20.0,
-    "pear": 50.0,
-    "banana": 45.0,
-    "apple": 85.0,
-    "pineapple": 25.0,
-    "grapes": 50.0,
-    "mango": 85.0,
-    "guava": 25.0
-   },
-   "dates": {
-    "tomato": "2026-12-23",
-    "zucchini": "2026-12-23",
-    "eggplant": "2026-12-23",
-    "chili": "2026-12-23",
-    "cucumber": "2026-12-23",
-    "potato": "2026-12-23",
-    "lemon": "2026-12-23",
-    "carrot": "2026-12-23",
-    "orange": "2026-12-23",
-    "mandarin": "2026-12-23",
-    "pear": "2026-12-23",
-    "banana": "2026-12-23",
-    "apple": "2026-12-23",
-    "pineapple": "2026-12-23",
-    "grapes": "2026-12-23",
-    "mango": "2026-12-23",
-    "guava": "2026-12-23"
-   },
-   "changes": {
-    "mandarin": {
-     "from": 22.5,
-     "to": 20.0,
-     "date": "2026-12-19"
-    },
-    "tomato": {
-     "from": 20.0,
-     "to": 30.0,
-     "date": "2026-12-23"
     }
    }
   },
@@ -316,7 +157,7 @@
   },
   "القليوبية": {
    "date": "2026-12-25",
-   "type": "غير محدد",
+   "type": "تجزئة",
    "src": "almasryalyoum.com",
    "url": "https://www.almasryalyoum.com/news/details/4448078",
    "items": {
@@ -420,168 +261,6 @@
     }
    }
   },
-  "المنيا": {
-   "date": "2026-12-25",
-   "type": "غير محدد",
-   "src": "almasryalyoum.com",
-   "url": "https://www.almasryalyoum.com/news/details/4448152",
-   "items": {
-    "peas": 40.0,
-    "potato": 20.0,
-    "green_beans": 30.0,
-    "molokhia": 30.0,
-    "tomato": 15.0,
-    "zucchini": 20.0,
-    "onion": 40.0,
-    "garlic": 20.0,
-    "cucumber": 20.0,
-    "carrot": 15.0
-   },
-   "dates": {
-    "peas": "2026-12-25",
-    "potato": "2026-12-25",
-    "green_beans": "2026-12-25",
-    "molokhia": "2026-12-25",
-    "tomato": "2026-12-25",
-    "zucchini": "2026-12-25",
-    "onion": "2026-12-25",
-    "garlic": "2026-12-25",
-    "cucumber": "2026-12-25",
-    "carrot": "2026-12-25"
-   },
-   "changes": {
-    "potato": {
-     "from": 25,
-     "to": 20.0,
-     "date": "2026-12-18"
-    },
-    "green_beans": {
-     "from": 25,
-     "to": 30.0,
-     "date": "2026-12-18"
-    },
-    "molokhia": {
-     "from": 25,
-     "to": 30.0,
-     "date": "2026-12-18"
-    },
-    "tomato": {
-     "from": 12.5,
-     "to": 15.0,
-     "date": "2026-12-18"
-    },
-    "onion": {
-     "from": 20,
-     "to": 40.0,
-     "date": "2026-12-18"
-    },
-    "garlic": {
-     "from": 50,
-     "to": 20.0,
-     "date": "2026-12-18"
-    },
-    "cucumber": {
-     "from": 6,
-     "to": 20.0,
-     "date": "2026-12-18"
-    }
-   }
-  },
-  "بني سويف": {
-   "date": "2026-12-24",
-   "type": "غير محدد",
-   "src": "alnaharegypt.com",
-   "url": "https://www.alnaharegypt.com/1210258",
-   "items": {
-    "garlic": 56.0,
-    "orange": 26.0,
-    "mandarin": 26.5,
-    "guava": 50.0,
-    "strawberry": 50.0,
-    "sweet_potato": 26.5,
-    "potato": 26.0,
-    "onion": 26.0,
-    "tomato": 10.0
-   },
-   "dates": {
-    "garlic": "2026-12-24",
-    "orange": "2026-12-24",
-    "mandarin": "2026-12-24",
-    "guava": "2026-12-24",
-    "strawberry": "2026-12-24",
-    "sweet_potato": "2026-12-24",
-    "potato": "2026-12-24",
-    "onion": "2026-12-24",
-    "tomato": "2026-12-24"
-   },
-   "changes": {
-    "tomato": {
-     "from": 25.0,
-     "to": 10.0,
-     "date": "2026-12-24"
-    },
-    "potato": {
-     "from": 30.0,
-     "to": 26.0,
-     "date": "2026-12-24"
-    },
-    "strawberry": {
-     "from": 55.0,
-     "to": 50.0,
-     "date": "2026-12-24"
-    },
-    "apple": {
-     "from": 70,
-     "to": 80.0,
-     "date": "2026-12-20"
-    },
-    "orange": {
-     "from": 25.0,
-     "to": 26.0,
-     "date": "2026-12-24"
-    },
-    "mandarin": {
-     "from": 25.0,
-     "to": 26.5,
-     "date": "2026-12-24"
-    },
-    "guava": {
-     "from": 30.0,
-     "to": 50.0,
-     "date": "2026-12-24"
-    },
-    "onion": {
-     "from": 30.0,
-     "to": 26.0,
-     "date": "2026-12-24"
-    }
-   }
-  },
-  "الفيوم": {
-   "changes": {},
-   "date": "2026-12-01",
-   "items": {
-    "apple": 60,
-    "banana": 35,
-    "cabbage": 40,
-    "carrot": 15,
-    "cucumber": 15,
-    "eggplant": 12,
-    "grapes": 50,
-    "guava": 17,
-    "lemon": 25,
-    "lettuce": 7.5,
-    "onion": 20,
-    "orange": 17.5,
-    "pepper": 15,
-    "potato": 35,
-    "tomato": 20,
-    "zucchini": 13
-   },
-   "src": "الوفد — أسواق الفيوم",
-   "type": "غير محدد",
-   "url": "https://www.alwafd.news/6013978"
-  },
   "بورسعيد": {
    "changes": {},
    "date": "2026-12-13",
@@ -608,29 +287,9 @@
    "type": "تجزئة",
    "url": "https://www.youm7.com/story/2026/12/13/7653325"
   },
-  "دمياط": {
-   "changes": {},
-   "date": "2026-12-06",
-   "items": {
-    "apple": 60,
-    "banana": 25,
-    "carrot": 15,
-    "cucumber": 20,
-    "guava": 22.5,
-    "mandarin": 17.5,
-    "orange": 20,
-    "pepper": 12.5,
-    "potato": 32.5,
-    "strawberry": 35,
-    "tomato": 12.5
-   },
-   "src": "اليوم السابع — أسواق دمياط",
-   "type": "غير محدد",
-   "url": "https://www.youm7.com/story/2026/12/6/7644677"
-  },
   "مطروح": {
    "date": "2026-12-17",
-   "type": "غير محدد",
+   "type": "تجزئة",
    "src": "almasryalyoum.com",
    "url": "https://www.almasryalyoum.com/news/details/4440644",
    "items": {
@@ -759,36 +418,6 @@
      "date": "2026-12-25"
     }
    }
-  },
-  "أسوان": {
-   "changes": {},
-   "date": "2026-12-06",
-   "items": {
-    "apple": 60,
-    "banana": 25,
-    "cantaloupe": 10,
-    "carrot": 20,
-    "cucumber": 15,
-    "dates": 20,
-    "eggplant": 10,
-    "grapes": 25,
-    "guava": 20,
-    "lemon": 35,
-    "molokhia": 10,
-    "okra": 50,
-    "onion": 25,
-    "orange": 20,
-    "pepper": 15,
-    "persimmon": 40,
-    "potato": 30,
-    "strawberry": 40,
-    "sweet_potato": 10,
-    "tomato": 15,
-    "zucchini": 20
-   },
-   "src": "المصري اليوم — أسواق أسوان",
-   "type": "غير محدد",
-   "url": "https://www.almasryalyoum.com/news/details/4430188"
   }
  },
  "removed": {
@@ -797,7 +426,15 @@
   "القاهرة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
   "الجيزة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
   "سوهاج": "قايمة مديرية التموين نزلت مرة واحدة — مصدر مش دوري",
-  "قنا": "قايمة واحدة — مصدر مش دوري"
+  "قنا": "قايمة واحدة — مصدر مش دوري",
+  "البحيرة": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "المنوفية": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "كفر الشيخ": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "المنيا": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "بني سويف": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "الفيوم": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "دمياط": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش",
+  "أسوان": "مستبعد: نوع السعر مش مؤكد من المقال — متعرضش"
  },
  "no_data": [
   "الإسماعيلية",
