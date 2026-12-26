@@ -142,11 +142,10 @@ def gateway_national(prev, problems, now):
 
 DOMAINS = ["youm7.com", "almasryalyoum.com", "gate.ahram.org.eg", "alnaharegypt.com", "alwafd.news"]
 
-GOVS = ["البحيرة", "الغربية", "المنوفية", "كفر الشيخ", "الدقهلية", "القليوبية", "المنيا",
+GOVS = ["الإسكندرية", "البحيرة", "الغربية", "المنوفية", "كفر الشيخ", "الدقهلية", "القليوبية", "المنيا",
         "بني سويف", "الفيوم", "بورسعيد", "دمياط", "مطروح", "الأقصر", "أسوان"]
 NO_DATA = ["الإسماعيلية", "السويس", "أسيوط", "البحر الأحمر", "الوادي الجديد", "شمال سيناء", "جنوب سيناء"]
 REMOVED = {
-    "الإسكندرية": "المصري اليوم مكتوب فيه «أسواق الجملة والتجزئة» — مختلط",
     "الشرقية": "المصري اليوم مكتوب فيه «أسعار تجار الجملة والتجزئة» — مختلط",
     "القاهرة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
     "الجيزة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
@@ -188,7 +187,10 @@ STATS = {d: {"searches": 0, "search_fail": 0, "candidates": 0, "fetched": 0,
 
 # صفحات ثابتة على النطاقات نفسها (مش محرك بحث). المقالات اليومية بتظهر في الصفحة الرئيسية.
 HUBS = ["https://www.youm7.com/", "https://www.almasryalyoum.com/", "https://gate.ahram.org.eg/",
-        "https://www.alnaharegypt.com/", "https://www.alwafd.news/"]
+        "https://www.alnaharegypt.com/", "https://www.alwafd.news/",
+        # صفحات أقسام (أوسع من الرئيسية) — ٦٢٢ فيها مقالات المحافظات، ٣ الاقتصاد
+        "https://www.almasryalyoum.com/section/index/622",
+        "https://www.almasryalyoum.com/section/index/3"]
 SEARCH_USED = {}
 
 
@@ -224,6 +226,49 @@ def html_to_text(h):
     h = re.sub(r"[ \t]+", " ", h)
     h = re.sub(r"\n\s*\n+", "\n", h)
     return h.strip()
+
+
+WHOLESALE_MARKS = ("الجملة", "العبور", "البورصة")
+
+
+def html_paragraphs(h):
+    """فقرات المقال. بنحتاجها عشان نقص عند أول قسم جملة."""
+    body = h
+    ps = re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)
+    out = []
+    for p in ps:
+        x = html_to_text(p)
+        x = re.sub(r"\s+", " ", x).strip()
+        if "أخبار متعلقة" in x:          # بلوك أخبار متعلقة بيتلزق جوه الفقرة
+            x = x.split("أخبار متعلقة")[0].strip()
+        if x:
+            out.append(x)
+    if len(out) < 4:
+        out = [l for l in html_to_text(body).split("\n") if l.strip()]
+    return out
+
+
+def retail_prefix(paras):
+    """بيرجّع (الفقرات المسموحة، عنوان القسم اللي اتقص عنده أو None).
+
+    أي قسم عنوانه فيه «الجملة/العبور/البورصة» بيتقص من عنده لآخر المقال —
+    عشان سعر الجملة ما يتسجلش كأنه تجزئة.
+    """
+    for i, p in enumerate(paras):
+        if any(k in p for k in WHOLESALE_MARKS):
+            return paras[:i], p[:80]
+    return paras, None
+
+
+def page_published(html_txt):
+    """تاريخ نشر المقال من ميتا الصفحة نفسها (مش تاريخ النهاردة)."""
+    for pat in (r'property="article:published_time"[^>]*content="(20\d{2}-\d{2}-\d{2})',
+                r'"datePublished"\s*:\s*"(20\d{2}-\d{2}-\d{2})',
+                r'itemprop="datePublished"\s+content="(20\d{2}-\d{2}-\d{2})'):
+        m = re.search(pat, html_txt or "")
+        if m:
+            return m.group(1)
+    return None
 
 
 def _name_re(ar):
@@ -285,6 +330,9 @@ def art_date(title, text, url, pub=""):
     ممنوع نقرا تاريخ من نص المقال: هيدر الموقع فيه تاريخ النهاردة، وده بيكدب على كل مقال.
     """
     if pub:
+        m = re.match(r"\s*(20\d{2}-\d{2}-\d{2})", pub)
+        if m:
+            return m.group(1)
         try:
             from email.utils import parsedate_to_datetime
             return parsedate_to_datetime(pub.strip()).date().isoformat()
@@ -428,8 +476,9 @@ def news_govs(prev_govs, today, report):
                 STATS[d]["errors"].append("%s: %s" % (c["url"][:60], str(e)[:40]))
                 continue
             STATS[d]["fetched"] += 1
-            body = html_to_text(body_html)
             title = c["title"] or ""
+            paras, cut_at = retail_prefix(html_paragraphs(body_html))
+            body = "\n".join(paras)
             if gov not in (title + " " + body[:1500]):
                 report.append((gov, c["url"], "مرفوض: المقال مش عن المحافظة دي")); rejected += 1
                 continue
@@ -440,7 +489,7 @@ def news_govs(prev_govs, today, report):
             if len(items) < 4:
                 report.append((gov, c["url"], "مرفوض: أرقام قليلة (%d)" % len(items))); rejected += 1
                 continue
-            adate = art_date(title, body, c["url"], c.get("pub"))
+            adate = art_date(title, body, c["url"], c.get("pub") or page_published(body_html))
             if not adate:
                 report.append((gov, c["url"], "مرفوض: مفيش تاريخ للمقال وممنوع نفترض تاريخ النهاردة")); rejected += 1
                 continue
@@ -451,7 +500,7 @@ def news_govs(prev_govs, today, report):
             if age > MAX_BACK_DAYS:
                 report.append((gov, c["url"], "مرفوض: المقال بتاريخ %s (أقدم من %d يوم)" % (adate, MAX_BACK_DAYS))); rejected += 1
                 continue
-            chosen = (c, items, adate)
+            chosen = (c, items, adate, cut_at)
             break
         old = prev_govs.get(gov, {})
         if not chosen:
@@ -460,7 +509,7 @@ def news_govs(prev_govs, today, report):
             if not rejected:
                 report.append((gov, "-", "مفيش مقال صالح النهاردة"))
             continue
-        c, items, adate = chosen
+        c, items, adate, cut_at = chosen
         STATS[c["domain"]]["govs"].add(gov)
         if old.get("date") and adate <= old["date"]:
             govs[gov] = old
@@ -471,10 +520,15 @@ def news_govs(prev_govs, today, report):
             ov = (old.get("items") or {}).get(cid)
             if ov is not None and abs(ov - v) > 0.009:
                 changes[cid] = {"from": ov, "to": v, "date": adate}
-        govs[gov] = {"date": adate, "type": old.get("type", "غير محدد"),
-                     "src": c["domain"], "url": c["url"],
-                     "items": items, "dates": {cid: adate for cid in items}, "changes": changes}
-        report.append((gov, c["url"], "اتحدّث: %d صنف" % len(items)))
+        rec = {"date": adate, "type": old.get("type", "غير محدد"),
+               "src": c["domain"], "url": c["url"],
+               "items": items, "dates": {cid: adate for cid in items}, "changes": changes}
+        if cut_at:
+            rec["mixed_dropped"] = True
+            rec["dropped_from"] = cut_at
+        govs[gov] = rec
+        report.append((gov, c["url"], "اتحدّث: %d صنف%s" % (
+            len(items), " (قصّيت قسم جملة)" if cut_at else "")))
     return govs
 
 
