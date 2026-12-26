@@ -2,10 +2,9 @@ name: تحديث الأسعار
 
 on:
   schedule:
-    # مرتين في اليوم: ٤:٠٠ UTC = ٦:٠٠ ص القاهرة، و١٦:٠٠ UTC = ٦:٠٠ م القاهرة.
-    # لو المصدر وقع في التشغيل الأول، التاني بيلحق الفرصة.
-    - cron: '0 4 * * *'
-    - cron: '0 16 * * *'
+    # ٩:٣٠ UTC = ١١:٣٠ ص القاهرة (شتاء، UTC+2). والتاني احتياطي ٦:٣٠ م القاهرة.
+    - cron: '30 9 * * *'
+    - cron: '30 16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +29,7 @@ jobs:
         run: python3 scripts/update_prices.py
 
       - name: التأكد إن الملف JSON سليم
-        run: python3 -c "import json;d=json.load(open('prices.json',encoding='utf-8'));print('govs',len(d['govs']),'national',len(d['national']['items']))"
+        run: python3 -c "import json;d=json.load(open('prices.json',encoding='utf-8'));g=d.get('govs') or {};n=(d.get('national') or {}).get('items') or {};print('generated_at',d.get('generated_at'),'govs',len(g),'national',len(n));assert isinstance(g,dict) and g,'no govs'"
 
       - name: الحفظ
         run: |
