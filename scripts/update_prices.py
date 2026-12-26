@@ -184,7 +184,11 @@ NEWS_UA = {
 
 # إحصاء لكل نطاق — عشان «مفيش جديد» يبقى موثّق مش تخمين
 STATS = {d: {"searches": 0, "search_fail": 0, "candidates": 0, "fetched": 0,
-             "fetch_fail": 0, "govs": set(), "errors": []} for d in DOMAINS}
+             "fetch_fail": 0, "govs": set(), "errors": [], "hub": "مش بيتفتح"} for d in DOMAINS}
+
+# صفحات ثابتة على النطاقات نفسها (مش محرك بحث). المقالات اليومية بتظهر في الصفحة الرئيسية.
+HUBS = ["https://www.youm7.com/", "https://www.almasryalyoum.com/", "https://gate.ahram.org.eg/",
+        "https://www.alnaharegypt.com/", "https://www.alwafd.news/"]
 SEARCH_USED = {}
 
 
@@ -195,9 +199,17 @@ def dom_of(url):
     return None
 
 
+def _ascii_url(url):
+    """روابط الصحف فيها عربي مش مشفّر — لازم يتشفّر قبل الطلب."""
+    p = urllib.parse.urlsplit(url)
+    path = urllib.parse.quote(p.path, safe="/%~:@&=+$,!*'()")
+    q = urllib.parse.quote(p.query, safe="=&%~+")
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, path, q, ""))
+
+
 def http_get(url, timeout=25):
     """GET عادي. بيرجع (الرابط النهائي بعد التحويلات، النص)."""
-    req = urllib.request.Request(url, headers=NEWS_UA)
+    req = urllib.request.Request(_ascii_url(url), headers=NEWS_UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.geturl(), r.read().decode("utf-8", "ignore")
 
@@ -307,6 +319,30 @@ def _rss_items(xml_bytes):
     return out
 
 
+def hub_articles():
+    """بيلقط روابط مقالات الأسعار من صفحات النطاقات نفسها. مفيش محرك بحث في السكة."""
+    pool = []
+    for hub in HUBS:
+        d = dom_of(hub)
+        try:
+            final, html_txt = http_get(hub, timeout=20)
+        except Exception as e:
+            STATS[d]["hub"] = "فشل فتح: %s" % str(e)[:40]
+            continue
+        STATS[d]["hub"] = "اتفتح"
+        n = 0
+        for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html_txt, re.S):
+            href, txt = m.group(1), html_to_text(m.group(2))
+            if not href.startswith("http"):
+                href = urllib.parse.urljoin(final, href)
+            if dom_of(href) != d or "أسعار" not in txt:
+                continue
+            pool.append({"title": txt, "url": href, "domain": d, "pub": ""})
+            n += 1
+        STATS[d]["candidates"] += n
+    return pool
+
+
 def search_articles(query):
     """بحث بدون مفاتيح API. بيجرّب أكتر من واجهة، وأول واحدة بترجع نتايج من النطاقات المسموحة هي اللي تتسجل."""
     SEARCH_USED["queries"] = SEARCH_USED.get("queries", 0) + 1
@@ -365,18 +401,22 @@ def news_govs(prev_govs, today, report):
     """بيمشي على المحافظات، ويحدّث اللي لقى له مقال جديد. اللي ملقاش بيفضل زي ما هو بتاريخه."""
     govs = {}
     started = time.time()
+    pool = hub_articles()
     for gov in GOVS:
         if time.time() - started > NEWS_MAX_SECONDS:
             report.append((gov, "-", "وصلنا لحد وقت الأخبار — باقي المحافظات اتخطّت"))
             if gov in prev_govs:
                 govs[gov] = prev_govs[gov]
             continue
-        cands = search_articles("%s أسعار الخضروات والفاكهة اليوم" % gov)
-        for d in DOMAINS:
-            if any(c["domain"] == d for c in cands):
-                STATS[d]["searches"] += 1
-        for c in cands:
-            STATS[c["domain"]]["candidates"] += 1
+        from_hub = [c for c in pool if gov in c["title"]]
+        if from_hub:
+            cands = from_hub
+        elif pool:
+            cands = []   # الصفحات الثابتة اشتغلت ومفيش مقال للمحافظة دي — مش محتاجين محرك بحث
+        else:
+            cands = search_articles("%s أسعار الخضروات والفاكهة اليوم" % gov)
+            for c in cands:
+                STATS[c["domain"]]["candidates"] += 1
         chosen = None
         rejected = 0
         for c in cands:
@@ -444,8 +484,8 @@ def print_source_log():
         st = STATS[d]
         errs = " · أخطاء: " + "، ".join(sorted(set(st["errors"]))[:2]) if st["errors"] else ""
         gov_txt = "، ".join(sorted(st["govs"])) if st["govs"] else "ولا محافظة"
-        print("- %s: مرشح %d · اتفتح %d · فشل فتح %d · محافظات اتستخرجت: %s%s" % (
-            d, st["candidates"], st["fetched"], st["fetch_fail"], gov_txt, errs))
+        print("- %s: الصفحة الرئيسية %s · مرشح %d · اتفتح %d · فشل فتح %d · محافظات اتستخرجت: %s%s" % (
+            d, st["hub"], st["candidates"], st["fetched"], st["fetch_fail"], gov_txt, errs))
     print("استعلامات البحث: %d · الواجهة اللي اشتغلت: %s" % (
         SEARCH_USED.get("queries", 0), SEARCH_USED.get("backend") or "مفيش — كل واجهات البحث فشلت"))
     for f in SEARCH_USED.get("fails", [])[:4]:
