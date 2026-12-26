@@ -10,10 +10,12 @@
 - بنرفض أي قيمة صفر أو سالبة.
 - لو القيمة اتغيرت أكتر من الضعف في يوم واحد، بنحتفظ بالقيمة القديمة ونعلّم الجديدة "suspect_new" لحد مراجعة بشرية.
 - لو آخر تحديث للمصدر أقدم من 7 أيام، بنعلّم السعر "stale" وما بنمسحهوش.
-- جدول المحافظات (govs) ما بنلمسوش هنا: مصدره قوائم المحافظات، مش البوابة الوطنية.
+- جدول المحافظات (govs): المصدر الأول هو البوابة الوطنية (متوسطات). لو البوابة وقعت أو مردّتش أسعار، بنقرا جداول الأسعار المنشورة في الصحف اليومية (youm7 / almasryalyoum / gate.ahram / alnaharegypt / alwafd) وكل محافظة لازم يفضل معاها src و url وتاريخ المقال نفسه.
+- ممنوع نكتب تاريخ النهاردة على أرقام قديمة: لو مفيش سعر جديد، الملف مش بيتكتب خالص.
 """
-import json, os, sys, time, urllib.request, urllib.error
-from datetime import datetime, timedelta, timezone
+import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
 
 BASE = "http://app.prices.idsc.gov.eg/api"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,17 +65,9 @@ def get(path, timeout=30, attempts=2, backoff=(8, 20)):
     raise last
 
 
-def main():
-    now = datetime.now(timezone.utc)
-
-    prev = {}
-    doc = {}
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8") as f:
-            doc = json.load(f)
-        prev = ((doc.get("national") or {}).get("items") or {})
-
-    items, problems, fails_in_a_row = {}, [], 0
+def gateway_national(prev, problems, now):
+    """أسعار البوابة الوطنية (متوسط تجزئة). لو البوابة واقعة، بيرجع قاموس فاضي."""
+    items, fails_in_a_row = {}, 0
     started = time.time()
     for mid in sorted(CID):
         if time.time() - started > MAX_SECONDS:
@@ -106,7 +100,6 @@ def main():
 
         retail = live.get("retailAvgPrice") or 0
         if retail <= 0:  # مفيش سعر تجزئة النهاردة → منكتبش رقم من مصدر تاني
-
             if key in prev:
                 items[key] = prev[key]
             continue
@@ -140,39 +133,402 @@ def main():
         if d and (now.date() - d) > timedelta(days=STALE_DAYS):
             rec["stale"] = True
         items[key] = rec
+    return items
 
-    if not items:
-        print("::warning::مفيش أي سعر اتقرأ — مش هكتب الملف.", file=sys.stderr)
-        return 0 if os.path.exists(OUT) else 1
 
-    dates = [v.get("date") for v in items.values() if v.get("date")]
-    doc["generated_at"] = datetime.now(timezone.utc).astimezone().date().isoformat()
+# ===================== المصدر البديل: الأخبار =====================
+# البوابة الأولى. لو وقعت، بنقرا جداول الأسعار المنشورة في الصحف اليومية.
+# كل محافظة لازم يفضل معاها src و url، وممنوع نكتب تاريخ النهاردة على أرقام قديمة.
+
+DOMAINS = ["youm7.com", "almasryalyoum.com", "gate.ahram.org.eg", "alnaharegypt.com", "alwafd.news"]
+
+GOVS = ["البحيرة", "الغربية", "المنوفية", "كفر الشيخ", "الدقهلية", "القليوبية", "المنيا",
+        "بني سويف", "الفيوم", "بورسعيد", "دمياط", "مطروح", "الأقصر", "أسوان"]
+NO_DATA = ["الإسماعيلية", "السويس", "أسيوط", "البحر الأحمر", "الوادي الجديد", "شمال سيناء", "جنوب سيناء"]
+REMOVED = {
+    "الإسكندرية": "المصري اليوم مكتوب فيه «أسواق الجملة والتجزئة» — مختلط",
+    "الشرقية": "المصري اليوم مكتوب فيه «أسعار تجار الجملة والتجزئة» — مختلط",
+    "القاهرة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
+    "الجيزة": "المقال فيه قسم سوق العبور للجملة — مصدر مختلط",
+    "سوهاج": "قايمة مديرية التموين نزلت مرة واحدة — مصدر مش دوري",
+    "قنا": "قايمة واحدة — مصدر مش دوري",
+}
+
+# الاسم في المقال -> مفتاح المكوّن
+NAMES = [
+    ("طماطم", "tomato"), ("بطاطس", "potato"), ("بصل أبيض", "onion"), ("بصل أحمر", "onion"), ("بصل", "onion"),
+    ("جزر", "carrot"), ("خيار", "cucumber"), ("باذنجان", "eggplant"), ("كوسة", "zucchini"),
+    ("فلفل رومي", "pepper"), ("فلفل بارد", "pepper"), ("فلفل أخضر", "pepper"), ("فلفل حلو", "pepper"),
+    ("فلفل حامي", "chili"), ("فلفل حار", "chili"), ("شطة", "chili"),
+    ("ليمون", "lemon"), ("ثوم", "garlic"), ("بامية", "okra"), ("بسلة", "peas"), ("فاصوليا خضراء", "green_beans"),
+    ("فاصوليا", "green_beans"), ("ملوخية", "molokhia"), ("سبانخ", "spinach"), ("قلقاس", "taro"), ("بطاطا", "sweet_potato"),
+    ("ورق عنب", "vine_leaves"), ("كرنب", "cabbage"), ("بنجر", "beet"), ("خس", "lettuce"), ("كابوتشا", "lettuce"),
+    ("ذرة", "corn"), ("درة", "corn"), ("خرشوف", "artichoke"), ("زيتون", "olives"),
+    ("موز", "banana"), ("تفاح", "apple"), ("برتقال", "orange"), ("يوسفي", "mandarin"), ("كلاماتا", "mandarin"),
+    ("جوافة", "guava"), ("كمثرى", "pear"), ("عنب", "grapes"), ("مانجو", "mango"), ("مانجا", "mango"),
+    ("فراولة", "strawberry"), ("رمان", "pomegranate"), ("كنتالوب", "cantaloupe"), ("كانتلوب", "cantaloupe"),
+    ("بلح سماني", "dates"), ("كاكا", "persimmon"), ("أناناس", "pineapple"), ("اناناس", "pineapple"),
+    ("أرز", "rice"), ("دقيق", "flour"), ("سكر", "sugar"), ("مكرونة", "pasta"), ("زيت عباد الشمس", "oil_sun"),
+    ("فول", "foul"), ("جبن أبيض", "cheese_white"), ("لبن سائب", "milk"), ("فراخ بيضاء", "chicken_whole"),
+    ("لحم كندوز", "beef"),
+]
+
+AR_D = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+MAX_BACK_DAYS = 2
+NEWS_MAX_SECONDS = int(os.environ.get("PRICE_NEWS_MAX_SECONDS", "420"))
+NEWS_UA = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
+    "Accept-Language": "ar,en;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+
+# إحصاء لكل نطاق — عشان «مفيش جديد» يبقى موثّق مش تخمين
+STATS = {d: {"searches": 0, "search_fail": 0, "candidates": 0, "fetched": 0,
+             "fetch_fail": 0, "govs": set(), "errors": []} for d in DOMAINS}
+SEARCH_USED = {}
+
+
+def dom_of(url):
+    for d in DOMAINS:
+        if d in (url or ""):
+            return d
+    return None
+
+
+def http_get(url, timeout=25):
+    """GET عادي. بيرجع (الرابط النهائي بعد التحويلات، النص)."""
+    req = urllib.request.Request(url, headers=NEWS_UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl(), r.read().decode("utf-8", "ignore")
+
+
+def html_to_text(h):
+    h = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", h)
+    h = re.sub(r"(?i)<br\s*/?>", "\n", h)
+    h = re.sub(r"(?i)</(p|div|li|tr|h\d|td)>", "\n", h)
+    h = re.sub(r"(?s)<[^>]+>", " ", h)
+    h = html.unescape(h)
+    h = h.replace("\u00a0", " ")
+    h = re.sub(r"[ \t]+", " ", h)
+    h = re.sub(r"\n\s*\n+", "\n", h)
+    return h.strip()
+
+
+def _name_re(ar):
+    """regex لاسم صنف: «ال» اختيارية قبل كل كلمة (الفلفل الحامي = فلفل حامي)."""
+    words = [w for w in ar.split() if w]
+    return r"\s+".join("(?:\u0627\u0644)?" + re.escape(w) for w in words)
+
+
+def parse(text):
+    """dict مفتاح المكوّن -> سعر، من القايمة المنشورة في المقال.
+
+    - جملة فيها صنف واحد: أول اسم صنف + متوسط أول رقمين.
+    - جملة فيها أكتر من صنف: كل صنف بياخد الأرقام اللي بينه وبين اللي بعده.
+    - مستبعد: «للواحدة/بالواحدة» (بالقطعة)، و«سكري» مش سكر.
+    """
+    t = text.translate(AR_D)
+    t = t.replace("\u0649", "\u064a").replace("\u0629", "\u0647")
+    out = {}
+    for seg in re.split(r"[.\n\u061B;]", t):
+        seg = seg.strip()
+        if "جنيه" not in seg:
+            continue
+        if any(k in seg for k in ("للواحدة", "بالواحدة", "للواحده", "للوحدة")):
+            continue
+        hits = []
+        for ar, cid in NAMES:
+            if ar == "سكر" and "سكري" in seg:
+                continue
+            ar2 = ar.replace("\u0629", "\u0647").replace("\u0649", "\u064a")
+            for m in re.finditer(_name_re(ar2), seg):
+                hits.append((m.start(), cid))
+        if not hits:
+            continue
+        hits.sort()
+        if seg.count("جنيه") == 1:
+            nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", seg)]
+            nums = [n for n in nums if 0 < n < 1000]
+            cid = hits[0][1]
+            if nums and cid not in out:
+                out[cid] = round(sum(nums[:2]) / len(nums[:2]), 2) if len(nums) >= 2 else nums[0]
+            continue
+        for idx, (pos, cid) in enumerate(hits):
+            if cid in out:
+                continue
+            end = hits[idx + 1][0] if idx + 1 < len(hits) else len(seg)
+            chunk = seg[pos:end]
+            nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", chunk)]
+            nums = [n for n in nums if 0 < n < 1000]
+            if not nums:
+                continue
+            out[cid] = round(sum(nums[:2]) / len(nums[:2]), 2) if len(nums) >= 2 else nums[0]
+    return out
+
+
+def art_date(title, text, url, pub=""):
+    """تاريخ المقال الحقيقي. ممنوع استخدام تاريخ النهاردة كبديل.
+
+    الترتيب: pubDate من نتيجة البحث -> تاريخ في مسار الرابط -> تاريخ في العنوان -> None (يعني ارفض المقال).
+    ممنوع نقرا تاريخ من نص المقال: هيدر الموقع فيه تاريخ النهاردة، وده بيكدب على كل مقال.
+    """
+    if pub:
+        try:
+            from email.utils import parsedate_to_datetime
+            return parsedate_to_datetime(pub.strip()).date().isoformat()
+        except Exception:
+            pass
+    m = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})(?:/|$)", url or "")
+    if m:
+        y, mo, d = m.groups()
+        try:
+            return date(int(y), int(mo), int(d)).isoformat()
+        except Exception:
+            pass
+    m = re.search(r"(\d{1,2})\s*[\u2013\u2014\-/]\s*(\d{1,2})\s*[\u2013\u2014\-/]\s*(20\d{2})", title or "")
+    if m:
+        d, mo, y = m.groups()
+        try:
+            return date(int(y), int(mo), int(d)).isoformat()
+        except Exception:
+            pass
+    return None
+
+
+def _rss_items(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    out = []
+    for it in root.findall(".//item"):
+        out.append({
+            "title": (it.findtext("title") or "").strip(),
+            "url": (it.findtext("link") or "").strip(),
+            "pub": (it.findtext("pubDate") or "").strip(),
+        })
+    return out
+
+
+def search_articles(query):
+    """بحث بدون مفاتيح API. بيجرّب أكتر من واجهة، وأول واحدة بترجع نتايج من النطاقات المسموحة هي اللي تتسجل."""
+    SEARCH_USED["queries"] = SEARCH_USED.get("queries", 0) + 1
+    backends = [
+        ("gnews", "https://news.google.com/rss/search?hl=ar-EG&gl=EG&ceid=EG:ar&q=" + urllib.parse.quote(query)),
+        ("bing", "https://www.bing.com/search?format=rss&count=20&q=" + urllib.parse.quote(query)),
+    ]
+    for name, url in backends:
+        if name in SEARCH_USED.get("dead", set()):
+            continue
+        try:
+            req = urllib.request.Request(url, headers=NEWS_UA)
+            with urllib.request.urlopen(req, timeout=15) as r:
+                items = _rss_items(r.read())
+        except Exception as e:
+            SEARCH_USED.setdefault("fails", []).append("%s: %s" % (name, e))
+            SEARCH_USED.setdefault("dead", set()).add(name)
+            continue
+        ok = []
+        for it in items:
+            u = it["url"]
+            d = dom_of(u)
+            if not d and "news.google.com" in u:
+                try:
+                    final, _ = http_get(u, timeout=20)
+                    u = final
+                    d = dom_of(u)
+                except Exception:
+                    d = None
+            if d:
+                ok.append({"title": it["title"], "url": u, "domain": d, "pub": it["pub"]})
+        if ok:
+            SEARCH_USED["backend"] = name
+            return ok
+    # آخر حل: صفحة بحث DuckDuckGo البسيطة (HTML)
+    try:
+        if "ddg" in SEARCH_USED.get("dead", set()):
+            return []
+        _, html_txt = http_get("https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(query), timeout=15)
+        urls = re.findall(r'href="(https?://[^"]+)"', html_txt)
+        ok = []
+        for u in urls:
+            d = dom_of(u)
+            if d:
+                ok.append({"title": "", "url": u, "domain": d, "pub": ""})
+        if ok:
+            SEARCH_USED["backend"] = "ddg"
+            return ok
+    except Exception as e:
+        SEARCH_USED.setdefault("fails", []).append("ddg: %s" % e)
+        SEARCH_USED.setdefault("dead", set()).add("ddg")
+    return []
+
+
+def news_govs(prev_govs, today, report):
+    """بيمشي على المحافظات، ويحدّث اللي لقى له مقال جديد. اللي ملقاش بيفضل زي ما هو بتاريخه."""
+    govs = {}
+    started = time.time()
+    for gov in GOVS:
+        if time.time() - started > NEWS_MAX_SECONDS:
+            report.append((gov, "-", "وصلنا لحد وقت الأخبار — باقي المحافظات اتخطّت"))
+            if gov in prev_govs:
+                govs[gov] = prev_govs[gov]
+            continue
+        cands = search_articles("%s أسعار الخضروات والفاكهة اليوم" % gov)
+        for d in DOMAINS:
+            if any(c["domain"] == d for c in cands):
+                STATS[d]["searches"] += 1
+        for c in cands:
+            STATS[c["domain"]]["candidates"] += 1
+        chosen = None
+        rejected = 0
+        for c in cands:
+            d = c["domain"]
+            try:
+                final, body_html = http_get(c["url"], timeout=25)
+            except Exception as e:
+                STATS[d]["fetch_fail"] += 1
+                STATS[d]["errors"].append("%s: %s" % (c["url"][:60], str(e)[:40]))
+                continue
+            STATS[d]["fetched"] += 1
+            body = html_to_text(body_html)
+            title = c["title"] or ""
+            if gov not in (title + " " + body[:1500]):
+                report.append((gov, c["url"], "مرفوض: المقال مش عن المحافظة دي")); rejected += 1
+                continue
+            if "جملة" in body:
+                report.append((gov, c["url"], "مرفوض: جملة")); rejected += 1
+                continue
+            items = parse(body)
+            if len(items) < 4:
+                report.append((gov, c["url"], "مرفوض: أرقام قليلة (%d)" % len(items))); rejected += 1
+                continue
+            adate = art_date(title, body, c["url"], c.get("pub"))
+            if not adate:
+                report.append((gov, c["url"], "مرفوض: مفيش تاريخ للمقال وممنوع نفترض تاريخ النهاردة")); rejected += 1
+                continue
+            try:
+                age = (today - date.fromisoformat(adate)).days
+            except Exception:
+                age = 99
+            if age > MAX_BACK_DAYS:
+                report.append((gov, c["url"], "مرفوض: المقال بتاريخ %s (أقدم من %d يوم)" % (adate, MAX_BACK_DAYS))); rejected += 1
+                continue
+            chosen = (c, items, adate)
+            break
+        old = prev_govs.get(gov, {})
+        if not chosen:
+            if gov in prev_govs:
+                govs[gov] = old  # بنسيب القديم بتاريخه، مش بنمسحه
+            if not rejected:
+                report.append((gov, "-", "مفيش مقال صالح النهاردة"))
+            continue
+        c, items, adate = chosen
+        STATS[c["domain"]]["govs"].add(gov)
+        if old.get("date") and adate <= old["date"]:
+            govs[gov] = old
+            report.append((gov, c["url"], "نفس اليوم أو أقدم — مفيش تغيير"))
+            continue
+        changes = dict(old.get("changes", {}))
+        for cid, v in items.items():
+            ov = (old.get("items") or {}).get(cid)
+            if ov is not None and abs(ov - v) > 0.009:
+                changes[cid] = {"from": ov, "to": v, "date": adate}
+        govs[gov] = {"date": adate, "type": old.get("type", "غير محدد"),
+                     "src": c["domain"], "url": c["url"],
+                     "items": items, "dates": {cid: adate for cid in items}, "changes": changes}
+        report.append((gov, c["url"], "اتحدّث: %d صنف" % len(items)))
+    return govs
+
+
+def print_source_log():
+    print("لوج المصادر (%d):" % len(DOMAINS))
+    for d in DOMAINS:
+        st = STATS[d]
+        errs = " · أخطاء: " + "، ".join(sorted(set(st["errors"]))[:2]) if st["errors"] else ""
+        gov_txt = "، ".join(sorted(st["govs"])) if st["govs"] else "ولا محافظة"
+        print("- %s: مرشح %d · اتفتح %d · فشل فتح %d · محافظات اتستخرجت: %s%s" % (
+            d, st["candidates"], st["fetched"], st["fetch_fail"], gov_txt, errs))
+    print("استعلامات البحث: %d · الواجهة اللي اشتغلت: %s" % (
+        SEARCH_USED.get("queries", 0), SEARCH_USED.get("backend") or "مفيش — كل واجهات البحث فشلت"))
+    for f in SEARCH_USED.get("fails", [])[:4]:
+        print("  بحث فشل: %s" % f)
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    today = now.astimezone().date()
+
+    doc = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            doc = json.load(f)
+    prev_nat = ((doc.get("national") or {}).get("items") or {})
+    prev_govs = (doc.get("govs") or {})
+
+    problems = []
+    nat_items = gateway_national(prev_nat, problems, now)
+    print("البوابة: %d سعر وطني%s" % (len(nat_items), "" if nat_items else " — البوابة مش راجعة"))
+
+    report = []
+    govs = news_govs(prev_govs, today, report)
+
+    # عدّاد المصادر المتوقفة
+    stale = {}
+    for g, row in govs.items():
+        try:
+            age = (today - date.fromisoformat(row.get("date", ""))).days
+        except Exception:
+            age = None
+        if age is None or age > STALE_DAYS:
+            stale[g] = {"date": row.get("date"), "age_days": age}
+
+    # هل في حاجة جديدة فعلاً؟
+    fresh = any((govs.get(g) or {}).get("date") != (prev_govs.get(g) or {}).get("date") for g in govs)
+    nat_new = bool(nat_items) and any((nat_items.get(k) or {}).get("date") != (prev_nat.get(k) or {}).get("date")
+                                      for k in nat_items)
+
+    doc["govs"] = govs
+    doc["removed"] = doc.get("removed") or REMOVED
+    doc["no_data"] = doc.get("no_data") or NO_DATA
+    doc["stale_sources"] = stale
     doc.setdefault("source", "أسعار المحافظات: قوائم يومية منشورة")
     doc.setdefault("source_url", "http://www.agriprice.gov.eg/local-prices")
     doc.setdefault("schema", 1)
-    doc.setdefault("gov_list", [])
-    doc.setdefault("govs", {})
-    doc.setdefault("removed", {})
-    doc.setdefault("no_data", [])
-    doc["national"] = {
-        "generated_at": max(dates) if dates else None,
-        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "بوابة الأسعار المحلية والعالمية — مركز المعلومات ودعم اتخاذ القرار (متوسط تجزئة وطني)",
-        "source_url": "http://www.agriprice.gov.eg/local-prices",
-        "api": BASE,
-        "note": "متوسطات وطنية، مش أسعار محافظة. أي عرض في التطبيق لازم يتوسم «تقريبي».",
-        "items": items,
-    }
+    if nat_items:
+        dates = [v.get("date") for v in nat_items.values() if v.get("date")]
+        doc["national"] = {
+            "generated_at": max(dates) if dates else None,
+            "fetched_at": now.isoformat(timespec="seconds"),
+            "source": "بوابة الأسعار المحلية والعالمية — مركز المعلومات ودعم اتخاذ القرار (متوسط تجزئة وطني)",
+            "source_url": "http://www.agriprice.gov.eg/local-prices",
+            "api": BASE,
+            "note": "متوسطات وطنية، مش أسعار محافظة. أي عرض في التطبيق لازم يتوسم «تقريبي».",
+            "items": nat_items,
+        }
 
+    for gov, url, why in report:
+        u = url if len(url) <= 70 else url[:40] + "…" + url[-24:]
+        print("%s | %s | %s" % (gov, u, why))
+    print_source_log()
+    if stale:
+        print("مصدر متوقف (أكتر من %d يوم): %s" % (
+            STALE_DAYS, "، ".join("%s (%s يوم)" % (g, v["age_days"]) for g, v in sorted(stale.items()))))
+
+    if not (fresh or nat_new):
+        # ممنوع نكتب تاريخ النهاردة على أرقام قديمة
+        print("::notice::مفيش أي سعر جديد النهاردة — الملف مش هيتكتب، وتواريخ المصادر زي ما هي.")
+        return 0 if os.path.exists(OUT) else 1
+
+    doc["generated_at"] = today.isoformat()
+    doc["checked_at"] = now.isoformat(timespec="seconds")
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print("اتكتب %d سعر وطني. تاريخ المصدر: %s. محافظات: %d" %
-          (len(items), doc["national"]["generated_at"], len(doc["govs"])))
+    print("اتكتب الملف: generated_at %s · محافظات %d · أقدم تاريخ %s · مصادر متوقفة %d" % (
+        doc["generated_at"], len(govs),
+        min([v.get("date") or "9999" for v in govs.values()] or ["-"]), len(stale)))
     if problems:
-        print("ملاحظات (%d):" % len(problems))
-        for pr in problems[:15]:
+        print("ملاحظات البوابة (%d):" % len(problems))
+        for pr in problems[:10]:
             print("  -", pr)
     return 0
 
