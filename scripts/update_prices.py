@@ -580,7 +580,8 @@ def main():
                                       for k in nat_items)
 
     doc["govs"] = govs
-    doc["removed"] = doc.get("removed") or REMOVED
+    # محافظة بقت في govs ممنوع تفضل في removed
+    doc["removed"] = {k: v for k, v in (doc.get("removed") or REMOVED).items() if k not in govs}
     doc["no_data"] = doc.get("no_data") or NO_DATA
     doc["stale_sources"] = stale
     doc.setdefault("source", "أسعار المحافظات: قوائم يومية منشورة")
