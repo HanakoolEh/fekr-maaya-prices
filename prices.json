@@ -1,6 +1,55 @@
 {
   "generated_at": "2026-12-26",
   "govs": {
+    "الإسكندرية": {
+      "date": "2026-12-26",
+      "type": "غير محدد",
+      "src": "almasryalyoum.com",
+      "url": "https://www.almasryalyoum.com/news/details/4448768",
+      "items": {
+        "peas": 45.0,
+        "garlic": 40.0,
+        "sweet_potato": 15.0,
+        "green_beans": 30.0,
+        "okra": 40.0,
+        "vine_leaves": 50.0,
+        "carrot": 10.0,
+        "zucchini": 20.0,
+        "taro": 30.0,
+        "tomato": 25.0,
+        "onion": 25.0,
+        "potato": 13.5,
+        "eggplant": 15.0,
+        "chili": 30.0,
+        "pepper": 40.0,
+        "lemon": 25.0,
+        "cabbage": 37.5,
+        "cucumber": 30.0
+      },
+      "dates": {
+        "peas": "2026-12-26",
+        "garlic": "2026-12-26",
+        "sweet_potato": "2026-12-26",
+        "green_beans": "2026-12-26",
+        "okra": "2026-12-26",
+        "vine_leaves": "2026-12-26",
+        "carrot": "2026-12-26",
+        "zucchini": "2026-12-26",
+        "taro": "2026-12-26",
+        "tomato": "2026-12-26",
+        "onion": "2026-12-26",
+        "potato": "2026-12-26",
+        "eggplant": "2026-12-26",
+        "chili": "2026-12-26",
+        "pepper": "2026-12-26",
+        "lemon": "2026-12-26",
+        "cabbage": "2026-12-26",
+        "cucumber": "2026-12-26"
+      },
+      "changes": {},
+      "mixed_dropped": true,
+      "dropped_from": "أسعار الفاكهة في أسواق الإسكندرية الشعبية والجملة اليوم"
+    },
     "الغربية": {
       "date": "2026-12-19",
       "type": "تجزئة",
@@ -489,5 +538,5 @@
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2026-12-26T10:13:18+00:00"
+  "checked_at": "2026-12-26T10:19:05+00:00"
 }
