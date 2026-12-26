@@ -580,8 +580,10 @@ def main():
                                       for k in nat_items)
 
     doc["govs"] = govs
-    # محافظة بقت في govs ممنوع تفضل في removed
-    doc["removed"] = {k: v for k, v in (doc.get("removed") or REMOVED).items() if k not in govs}
+    # محافظة بقت في govs ممنوع تفضل في removed (ده تغيير حقيقي في الملف)
+    prev_removed = doc.get("removed") or REMOVED
+    removed_fixed = any(k in prev_removed for k in govs)
+    doc["removed"] = {k: v for k, v in prev_removed.items() if k not in govs}
     doc["no_data"] = doc.get("no_data") or NO_DATA
     doc["stale_sources"] = stale
     doc.setdefault("source", "أسعار المحافظات: قوائم يومية منشورة")
@@ -607,7 +609,7 @@ def main():
         print("مصدر متوقف (أكتر من %d يوم): %s" % (
             STALE_DAYS, "، ".join("%s (%s يوم)" % (g, v["age_days"]) for g, v in sorted(stale.items()))))
 
-    if not (fresh or nat_new):
+    if not (fresh or nat_new or removed_fixed):
         # ممنوع نكتب تاريخ النهاردة على أرقام قديمة
         print("::notice::مفيش أي سعر جديد النهاردة — الملف مش هيتكتب، وتواريخ المصادر زي ما هي.")
         return 0 if os.path.exists(OUT) else 1
