@@ -494,37 +494,57 @@
       "dropped_from": "يُذكر أن الأسعار تزيد قليلًا في مطروح عن الأسعار بالمحافظات الأخرى، بسبب ارتفاع "
     },
     "الأقصر": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "type": "تجزئة",
       "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/26/اليوسفي-بـ20-جنيها-أسعار-الفاكهة-فى-الأقصر-اليوم-السبت-26/7669015",
+      "url": "https://www.youm7.com/story/2026/12/27/أسعار-الخضراوات-بالأقصر-اليوم-الأحد-27-ديسمبر-2026-البطاطس-بـ/7670171",
       "items": {
-        "mandarin": 20.0,
-        "orange": 30.0,
-        "banana": 50.0,
-        "strawberry": 40.0,
-        "cantaloupe": 50.0,
-        "persimmon": 60.0,
-        "mango": 80.0,
-        "corn": 70.0,
-        "guava": 30.0,
-        "pomegranate": 55.0,
-        "grapes": 50.0,
-        "apple": 80.0
+        "tomato": 20.0,
+        "potato": 22.5,
+        "cucumber": 22.5,
+        "carrot": 40.0,
+        "onion": 25.0,
+        "apple": 70.0,
+        "olives": 32.0,
+        "chili": 25.0,
+        "pepper": 25.0,
+        "beet": 30.0,
+        "lemon": 30.0,
+        "garlic": 80.0,
+        "eggplant": 10.0,
+        "molokhia": 30.0,
+        "peas": 40.0,
+        "zucchini": 30.0,
+        "cabbage": 40.0,
+        "spinach": 50.0,
+        "taro": 50.0,
+        "green_beans": 50.0,
+        "vine_leaves": 80.0,
+        "okra": 90.0
       },
       "dates": {
-        "mandarin": "2026-12-26",
-        "orange": "2026-12-26",
-        "banana": "2026-12-26",
-        "strawberry": "2026-12-26",
-        "cantaloupe": "2026-12-26",
-        "persimmon": "2026-12-26",
-        "mango": "2026-12-26",
-        "corn": "2026-12-26",
-        "guava": "2026-12-26",
-        "pomegranate": "2026-12-26",
-        "grapes": "2026-12-26",
-        "apple": "2026-12-26"
+        "tomato": "2026-12-27",
+        "potato": "2026-12-27",
+        "cucumber": "2026-12-27",
+        "carrot": "2026-12-27",
+        "onion": "2026-12-27",
+        "apple": "2026-12-27",
+        "olives": "2026-12-27",
+        "chili": "2026-12-27",
+        "pepper": "2026-12-27",
+        "beet": "2026-12-27",
+        "lemon": "2026-12-27",
+        "garlic": "2026-12-27",
+        "eggplant": "2026-12-27",
+        "molokhia": "2026-12-27",
+        "peas": "2026-12-27",
+        "zucchini": "2026-12-27",
+        "cabbage": "2026-12-27",
+        "spinach": "2026-12-27",
+        "taro": "2026-12-27",
+        "green_beans": "2026-12-27",
+        "vine_leaves": "2026-12-27",
+        "okra": "2026-12-27"
       },
       "changes": {
         "tomato": {
@@ -593,9 +613,9 @@
           "date": "2026-12-26"
         },
         "apple": {
-          "from": 150.0,
-          "to": 80.0,
-          "date": "2026-12-26"
+          "from": 80.0,
+          "to": 70.0,
+          "date": "2026-12-27"
         }
       }
     }
@@ -634,5 +654,5 @@
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2026-12-27T10:09:02+00:00"
+  "checked_at": "2026-12-27T16:59:00+00:00"
 }
