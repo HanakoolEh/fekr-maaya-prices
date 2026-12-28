@@ -302,10 +302,10 @@
       }
     },
     "القليوبية": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "type": "تجزئة",
       "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/27/الفراولة-بكام-النهارده-أسعار-الفاكهة-بأسواق-القليوبية-اليوم-الأحد-27/7670289",
+      "url": "https://www.youm7.com/story/2026/12/28/الفراولة-بكام-أسعار-الفاكهة-بأسواق-القليوبية-اليوم-الإثنين-28-12/7671345",
       "items": {
         "orange": 16.0,
         "cantaloupe": 17.0,
@@ -313,20 +313,20 @@
         "mandarin": 25.0,
         "pomegranate": 40.0,
         "guava": 22.0,
-        "persimmon": 40.0,
+        "persimmon": 45.0,
         "banana": 30.0,
         "strawberry": 40.0
       },
       "dates": {
-        "orange": "2026-12-27",
-        "cantaloupe": "2026-12-27",
-        "apple": "2026-12-27",
-        "mandarin": "2026-12-27",
-        "pomegranate": "2026-12-27",
-        "guava": "2026-12-27",
-        "persimmon": "2026-12-27",
-        "banana": "2026-12-27",
-        "strawberry": "2026-12-27"
+        "orange": "2026-12-28",
+        "cantaloupe": "2026-12-28",
+        "apple": "2026-12-28",
+        "mandarin": "2026-12-28",
+        "pomegranate": "2026-12-28",
+        "guava": "2026-12-28",
+        "persimmon": "2026-12-28",
+        "banana": "2026-12-28",
+        "strawberry": "2026-12-28"
       },
       "changes": {
         "tomato": {
@@ -388,6 +388,11 @@
           "from": 30.0,
           "to": 25.0,
           "date": "2026-12-25"
+        },
+        "persimmon": {
+          "from": 40.0,
+          "to": 45.0,
+          "date": "2026-12-28"
         }
       }
     },
@@ -744,5 +749,5 @@
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2026-12-28T10:26:23+00:00"
+  "checked_at": "2026-12-28T17:15:16+00:00"
 }
