@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "govs": {
     "الإسكندرية": {
       "date": "2026-12-26",
@@ -110,35 +110,56 @@
       }
     },
     "المنوفية": {
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "type": "غير محدد",
       "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/26/أسعار-الخضراوات-والفاكهة-فى-المنوفية-اليوم-السبت-الطماطم-بـ-25/7668980",
+      "url": "https://www.youm7.com/story/2026/12/28/أسعار-الخضراوات-والفاكهة-اليوم-الاثنين-28-12-2026-فى-المنوفية/7671152",
       "items": {
         "tomato": 25.0,
-        "cucumber": 30.0,
+        "cucumber": 25.0,
         "chili": 25.0,
         "eggplant": 20.0,
-        "zucchini": 25.0,
+        "zucchini": 30.0,
         "orange": 20.0,
         "banana": 30.0,
         "mandarin": 25.0,
-        "lemon": 50.0,
-        "apple": 60.0
+        "lemon": 45.0,
+        "apple": 65.0
       },
       "dates": {
-        "tomato": "2026-12-26",
-        "cucumber": "2026-12-26",
-        "chili": "2026-12-26",
-        "eggplant": "2026-12-26",
-        "zucchini": "2026-12-26",
-        "orange": "2026-12-26",
-        "banana": "2026-12-26",
-        "mandarin": "2026-12-26",
-        "lemon": "2026-12-26",
-        "apple": "2026-12-26"
+        "tomato": "2026-12-28",
+        "cucumber": "2026-12-28",
+        "chili": "2026-12-28",
+        "eggplant": "2026-12-28",
+        "zucchini": "2026-12-28",
+        "orange": "2026-12-28",
+        "banana": "2026-12-28",
+        "mandarin": "2026-12-28",
+        "lemon": "2026-12-28",
+        "apple": "2026-12-28"
       },
-      "changes": {}
+      "changes": {
+        "cucumber": {
+          "from": 30.0,
+          "to": 25.0,
+          "date": "2026-12-28"
+        },
+        "zucchini": {
+          "from": 25.0,
+          "to": 30.0,
+          "date": "2026-12-28"
+        },
+        "lemon": {
+          "from": 50.0,
+          "to": 45.0,
+          "date": "2026-12-28"
+        },
+        "apple": {
+          "from": 60.0,
+          "to": 65.0,
+          "date": "2026-12-28"
+        }
+      }
     },
     "كفر الشيخ": {
       "date": "2026-12-26",
@@ -281,47 +302,31 @@
       }
     },
     "القليوبية": {
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "type": "تجزئة",
-      "src": "almasryalyoum.com",
-      "url": "https://www.almasryalyoum.com/news/details/4448078",
+      "src": "youm7.com",
+      "url": "https://www.youm7.com/story/2026/12/27/الفراولة-بكام-النهارده-أسعار-الفاكهة-بأسواق-القليوبية-اليوم-الأحد-27/7670289",
       "items": {
-        "tomato": 13.0,
-        "potato": 14.0,
-        "onion": 21.0,
-        "pepper": 17.0,
-        "chili": 15.0,
-        "lemon": 25.0,
-        "carrot": 11.0,
-        "cucumber": 23.0,
-        "zucchini": 30.0,
-        "green_beans": 40.0,
-        "molokhia": 20.0,
-        "spinach": 17.0,
-        "taro": 23.0,
-        "beet": 15.0,
-        "sweet_potato": 8.0,
-        "eggplant": 15.0,
-        "cabbage": 30.0
+        "orange": 16.0,
+        "cantaloupe": 17.0,
+        "apple": 65.0,
+        "mandarin": 25.0,
+        "pomegranate": 40.0,
+        "guava": 22.0,
+        "persimmon": 40.0,
+        "banana": 30.0,
+        "strawberry": 40.0
       },
       "dates": {
-        "tomato": "2026-12-25",
-        "potato": "2026-12-25",
-        "onion": "2026-12-25",
-        "pepper": "2026-12-25",
-        "chili": "2026-12-25",
-        "lemon": "2026-12-25",
-        "carrot": "2026-12-25",
-        "cucumber": "2026-12-25",
-        "zucchini": "2026-12-25",
-        "green_beans": "2026-12-25",
-        "molokhia": "2026-12-25",
-        "spinach": "2026-12-25",
-        "taro": "2026-12-25",
-        "beet": "2026-12-25",
-        "sweet_potato": "2026-12-25",
-        "eggplant": "2026-12-25",
-        "cabbage": "2026-12-25"
+        "orange": "2026-12-27",
+        "cantaloupe": "2026-12-27",
+        "apple": "2026-12-27",
+        "mandarin": "2026-12-27",
+        "pomegranate": "2026-12-27",
+        "guava": "2026-12-27",
+        "persimmon": "2026-12-27",
+        "banana": "2026-12-27",
+        "strawberry": "2026-12-27"
       },
       "changes": {
         "tomato": {
@@ -494,68 +499,84 @@
       "dropped_from": "يُذكر أن الأسعار تزيد قليلًا في مطروح عن الأسعار بالمحافظات الأخرى، بسبب ارتفاع "
     },
     "الأقصر": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "type": "تجزئة",
-      "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/27/أسعار-الخضراوات-بالأقصر-اليوم-الأحد-27-ديسمبر-2026-البطاطس-بـ/7670171",
+      "src": "almasryalyoum.com",
+      "url": "https://www.almasryalyoum.com/news/details/4450612",
       "items": {
-        "tomato": 20.0,
-        "potato": 22.5,
-        "cucumber": 22.5,
-        "carrot": 40.0,
-        "onion": 25.0,
-        "apple": 70.0,
-        "olives": 32.0,
-        "chili": 25.0,
-        "pepper": 25.0,
-        "beet": 30.0,
-        "lemon": 30.0,
-        "garlic": 80.0,
-        "eggplant": 10.0,
-        "molokhia": 30.0,
-        "peas": 40.0,
-        "zucchini": 30.0,
+        "tomato": 25.0,
+        "potato": 20.0,
         "cabbage": 40.0,
-        "spinach": 50.0,
-        "taro": 50.0,
-        "green_beans": 50.0,
-        "vine_leaves": 80.0,
-        "okra": 90.0
+        "cucumber": 25.0,
+        "lemon": 40.0,
+        "onion": 30.0,
+        "carrot": 20.0,
+        "zucchini": 25.0,
+        "green_beans": 40.0,
+        "peas": 60.0,
+        "spinach": 30.0,
+        "taro": 30.0,
+        "eggplant": 15.0,
+        "pepper": 15.0,
+        "corn": 50.0,
+        "beet": 30.0,
+        "sweet_potato": 20.0,
+        "garlic": 50.0,
+        "banana": 30.0,
+        "guava": 25.0,
+        "dates": 30.0,
+        "grapes": 25.0,
+        "mandarin": 30.0,
+        "strawberry": 100.0,
+        "orange": 25.0,
+        "pomegranate": 50.0,
+        "persimmon": 50.0,
+        "mango": 70.0,
+        "chili": 120.0,
+        "apple": 150.0
       },
       "dates": {
-        "tomato": "2026-12-27",
-        "potato": "2026-12-27",
-        "cucumber": "2026-12-27",
-        "carrot": "2026-12-27",
-        "onion": "2026-12-27",
-        "apple": "2026-12-27",
-        "olives": "2026-12-27",
-        "chili": "2026-12-27",
-        "pepper": "2026-12-27",
-        "beet": "2026-12-27",
-        "lemon": "2026-12-27",
-        "garlic": "2026-12-27",
-        "eggplant": "2026-12-27",
-        "molokhia": "2026-12-27",
-        "peas": "2026-12-27",
-        "zucchini": "2026-12-27",
-        "cabbage": "2026-12-27",
-        "spinach": "2026-12-27",
-        "taro": "2026-12-27",
-        "green_beans": "2026-12-27",
-        "vine_leaves": "2026-12-27",
-        "okra": "2026-12-27"
+        "tomato": "2026-12-28",
+        "potato": "2026-12-28",
+        "cabbage": "2026-12-28",
+        "cucumber": "2026-12-28",
+        "lemon": "2026-12-28",
+        "onion": "2026-12-28",
+        "carrot": "2026-12-28",
+        "zucchini": "2026-12-28",
+        "green_beans": "2026-12-28",
+        "peas": "2026-12-28",
+        "spinach": "2026-12-28",
+        "taro": "2026-12-28",
+        "eggplant": "2026-12-28",
+        "pepper": "2026-12-28",
+        "corn": "2026-12-28",
+        "beet": "2026-12-28",
+        "sweet_potato": "2026-12-28",
+        "garlic": "2026-12-28",
+        "banana": "2026-12-28",
+        "guava": "2026-12-28",
+        "dates": "2026-12-28",
+        "grapes": "2026-12-28",
+        "mandarin": "2026-12-28",
+        "strawberry": "2026-12-28",
+        "orange": "2026-12-28",
+        "pomegranate": "2026-12-28",
+        "persimmon": "2026-12-28",
+        "mango": "2026-12-28",
+        "chili": "2026-12-28",
+        "apple": "2026-12-28"
       },
       "changes": {
         "tomato": {
-          "from": 22.5,
-          "to": 17.5,
-          "date": "2026-12-18"
+          "from": 20.0,
+          "to": 25.0,
+          "date": "2026-12-28"
         },
         "potato": {
-          "from": 32.5,
-          "to": 30.0,
-          "date": "2026-12-25"
+          "from": 22.5,
+          "to": 20.0,
+          "date": "2026-12-28"
         },
         "cabbage": {
           "from": 45.0,
@@ -613,9 +634,74 @@
           "date": "2026-12-26"
         },
         "apple": {
+          "from": 70.0,
+          "to": 150.0,
+          "date": "2026-12-28"
+        },
+        "cucumber": {
+          "from": 22.5,
+          "to": 25.0,
+          "date": "2026-12-28"
+        },
+        "lemon": {
+          "from": 30.0,
+          "to": 40.0,
+          "date": "2026-12-28"
+        },
+        "onion": {
+          "from": 25.0,
+          "to": 30.0,
+          "date": "2026-12-28"
+        },
+        "carrot": {
+          "from": 40.0,
+          "to": 20.0,
+          "date": "2026-12-28"
+        },
+        "zucchini": {
+          "from": 30.0,
+          "to": 25.0,
+          "date": "2026-12-28"
+        },
+        "green_beans": {
+          "from": 50.0,
+          "to": 40.0,
+          "date": "2026-12-28"
+        },
+        "peas": {
+          "from": 40.0,
+          "to": 60.0,
+          "date": "2026-12-28"
+        },
+        "spinach": {
+          "from": 50.0,
+          "to": 30.0,
+          "date": "2026-12-28"
+        },
+        "taro": {
+          "from": 50.0,
+          "to": 30.0,
+          "date": "2026-12-28"
+        },
+        "eggplant": {
+          "from": 10.0,
+          "to": 15.0,
+          "date": "2026-12-28"
+        },
+        "pepper": {
+          "from": 25.0,
+          "to": 15.0,
+          "date": "2026-12-28"
+        },
+        "garlic": {
           "from": 80.0,
-          "to": 70.0,
-          "date": "2026-12-27"
+          "to": 50.0,
+          "date": "2026-12-28"
+        },
+        "chili": {
+          "from": 25.0,
+          "to": 120.0,
+          "date": "2026-12-28"
         }
       }
     }
@@ -644,15 +730,19 @@
   "stale_sources": {
     "الغربية": {
       "date": "2026-12-19",
+      "age_days": 9
+    },
+    "الدقهلية": {
+      "date": "2026-12-20",
       "age_days": 8
     },
     "بورسعيد": {
       "date": "2026-12-13",
-      "age_days": 14
+      "age_days": 15
     }
   },
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2026-12-27T16:59:00+00:00"
+  "checked_at": "2026-12-28T10:26:23+00:00"
 }
