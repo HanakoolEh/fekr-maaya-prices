@@ -307,31 +307,49 @@
       }
     },
     "القليوبية": {
-      "date": "2026-12-28",
+      "date": "2026-12-30",
       "type": "تجزئة",
       "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/28/الفراولة-بكام-أسعار-الفاكهة-بأسواق-القليوبية-اليوم-الإثنين-28-12/7671345",
+      "url": "https://www.youm7.com/story/2026/12/30/الطماطم-بكام-أسعار-الخضار-بأسواق-القليوبية-اليوم-الأربعاء-30-–/7674033",
       "items": {
-        "orange": 16.0,
-        "cantaloupe": 17.0,
-        "apple": 65.0,
-        "mandarin": 25.0,
-        "pomegranate": 40.0,
-        "guava": 22.0,
-        "persimmon": 45.0,
-        "banana": 30.0,
-        "strawberry": 40.0
+        "tomato": 18.0,
+        "potato": 16.0,
+        "onion": 22.0,
+        "carrot": 12.0,
+        "cucumber": 33.5,
+        "lemon": 30.0,
+        "eggplant": 25.0,
+        "zucchini": 25.0,
+        "beet": 15.0,
+        "chili": 16.0,
+        "pepper": 19.0,
+        "cabbage": 30.0,
+        "molokhia": 20.0,
+        "olives": 50.0,
+        "sweet_potato": 8.0,
+        "taro": 23.0,
+        "spinach": 17.0,
+        "green_beans": 32.5
       },
       "dates": {
-        "orange": "2026-12-28",
-        "cantaloupe": "2026-12-28",
-        "apple": "2026-12-28",
-        "mandarin": "2026-12-28",
-        "pomegranate": "2026-12-28",
-        "guava": "2026-12-28",
-        "persimmon": "2026-12-28",
-        "banana": "2026-12-28",
-        "strawberry": "2026-12-28"
+        "tomato": "2026-12-30",
+        "potato": "2026-12-30",
+        "onion": "2026-12-30",
+        "carrot": "2026-12-30",
+        "cucumber": "2026-12-30",
+        "lemon": "2026-12-30",
+        "eggplant": "2026-12-30",
+        "zucchini": "2026-12-30",
+        "beet": "2026-12-30",
+        "chili": "2026-12-30",
+        "pepper": "2026-12-30",
+        "cabbage": "2026-12-30",
+        "molokhia": "2026-12-30",
+        "olives": "2026-12-30",
+        "sweet_potato": "2026-12-30",
+        "taro": "2026-12-30",
+        "spinach": "2026-12-30",
+        "green_beans": "2026-12-30"
       },
       "changes": {
         "tomato": {
@@ -457,41 +475,29 @@
       "changes": {}
     },
     "مطروح": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "type": "تجزئة",
-      "src": "almasryalyoum.com",
-      "url": "https://www.almasryalyoum.com/news/details/4451654",
+      "src": "youm7.com",
+      "url": "https://www.youm7.com/story/2026/12/30/أسعار-الفاكهة-اليوم-الأربعاء-30-12-2026-بأسواق-مطروح-الموز/7673994",
       "items": {
-        "tomato": 25.0,
-        "potato": 20.0,
-        "onion": 30.0,
-        "zucchini": 30.0,
-        "carrot": 25.0,
-        "eggplant": 15.0,
-        "okra": 60.0,
-        "peas": 50.0,
-        "cabbage": 60.0,
-        "orange": 30.0,
-        "lemon": 40.0,
-        "banana": 30.0,
-        "cantaloupe": 30.0,
-        "mango": 55.0
+        "banana": 35.0,
+        "guava": 25.0,
+        "strawberry": 40.0,
+        "pomegranate": 45.0,
+        "orange": 25.0,
+        "persimmon": 50.0,
+        "cantaloupe": 22.5,
+        "apple": 95.0
       },
       "dates": {
-        "tomato": "2026-12-29",
-        "potato": "2026-12-29",
-        "onion": "2026-12-29",
-        "zucchini": "2026-12-29",
-        "carrot": "2026-12-29",
-        "eggplant": "2026-12-29",
-        "okra": "2026-12-29",
-        "peas": "2026-12-29",
-        "cabbage": "2026-12-29",
-        "orange": "2026-12-29",
-        "lemon": "2026-12-29",
-        "banana": "2026-12-29",
-        "cantaloupe": "2026-12-29",
-        "mango": "2026-12-29"
+        "banana": "2026-12-30",
+        "guava": "2026-12-30",
+        "strawberry": "2026-12-30",
+        "pomegranate": "2026-12-30",
+        "orange": "2026-12-30",
+        "persimmon": "2026-12-30",
+        "cantaloupe": "2026-12-30",
+        "apple": "2026-12-30"
       },
       "changes": {
         "tomato": {
@@ -500,54 +506,76 @@
           "date": "2026-12-17"
         },
         "banana": {
-          "from": 35.0,
-          "to": 30.0,
-          "date": "2026-12-29"
+          "from": 30.0,
+          "to": 35.0,
+          "date": "2026-12-30"
         },
         "orange": {
-          "from": 25.0,
-          "to": 30.0,
-          "date": "2026-12-29"
+          "from": 30.0,
+          "to": 25.0,
+          "date": "2026-12-30"
         },
         "cantaloupe": {
-          "from": 22.5,
-          "to": 30.0,
-          "date": "2026-12-29"
+          "from": 30.0,
+          "to": 22.5,
+          "date": "2026-12-30"
         }
-      }
+      },
+      "mixed_dropped": true,
+      "dropped_from": "يُذكر أن الأسعار تزيد قليلًا في مطروح عن الأسعار بالمحافظات الأخرى، بسبب ارتفاع "
     },
     "الأقصر": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "type": "تجزئة",
       "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/29/اليوسفى-بـ20-جنيها-أسعار-الفاكهة-بالأسواق-والمحلات-فى-الأقصر-اليوم/7672774",
+      "url": "https://www.youm7.com/story/2026/12/30/أسعار-الخضراوات-بالأقصر-اليوم-الأربعاء-30-ديسمبر-2026/7674364",
       "items": {
-        "mandarin": 20.0,
-        "orange": 30.0,
-        "banana": 50.0,
-        "strawberry": 40.0,
-        "cantaloupe": 50.0,
-        "persimmon": 60.0,
-        "mango": 80.0,
-        "corn": 70.0,
-        "guava": 30.0,
-        "pomegranate": 55.0,
-        "grapes": 50.0,
-        "apple": 80.0
+        "tomato": 20.0,
+        "potato": 22.5,
+        "cucumber": 22.5,
+        "carrot": 40.0,
+        "onion": 25.0,
+        "apple": 70.0,
+        "olives": 32.0,
+        "chili": 25.0,
+        "pepper": 25.0,
+        "beet": 30.0,
+        "lemon": 30.0,
+        "garlic": 80.0,
+        "eggplant": 10.0,
+        "molokhia": 30.0,
+        "peas": 40.0,
+        "zucchini": 30.0,
+        "cabbage": 40.0,
+        "spinach": 50.0,
+        "taro": 50.0,
+        "green_beans": 50.0,
+        "vine_leaves": 80.0,
+        "okra": 90.0
       },
       "dates": {
-        "mandarin": "2026-12-29",
-        "orange": "2026-12-29",
-        "banana": "2026-12-29",
-        "strawberry": "2026-12-29",
-        "cantaloupe": "2026-12-29",
-        "persimmon": "2026-12-29",
-        "mango": "2026-12-29",
-        "corn": "2026-12-29",
-        "guava": "2026-12-29",
-        "pomegranate": "2026-12-29",
-        "grapes": "2026-12-29",
-        "apple": "2026-12-29"
+        "tomato": "2026-12-30",
+        "potato": "2026-12-30",
+        "cucumber": "2026-12-30",
+        "carrot": "2026-12-30",
+        "onion": "2026-12-30",
+        "apple": "2026-12-30",
+        "olives": "2026-12-30",
+        "chili": "2026-12-30",
+        "pepper": "2026-12-30",
+        "beet": "2026-12-30",
+        "lemon": "2026-12-30",
+        "garlic": "2026-12-30",
+        "eggplant": "2026-12-30",
+        "molokhia": "2026-12-30",
+        "peas": "2026-12-30",
+        "zucchini": "2026-12-30",
+        "cabbage": "2026-12-30",
+        "spinach": "2026-12-30",
+        "taro": "2026-12-30",
+        "green_beans": "2026-12-30",
+        "vine_leaves": "2026-12-30",
+        "okra": "2026-12-30"
       },
       "changes": {
         "tomato": {
@@ -616,9 +644,9 @@
           "date": "2026-12-29"
         },
         "apple": {
-          "from": 150.0,
-          "to": 80.0,
-          "date": "2026-12-29"
+          "from": 80.0,
+          "to": 70.0,
+          "date": "2026-12-30"
         },
         "cucumber": {
           "from": 22.5,
@@ -726,5 +754,5 @@
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2026-12-30T10:17:38+00:00"
+  "checked_at": "2026-12-30T17:11:52+00:00"
 }
