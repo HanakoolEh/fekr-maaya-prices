@@ -458,7 +458,14 @@ def news_govs(prev_govs, today, report):
             continue
         from_hub = [c for c in pool if gov in c["title"]]
         if from_hub:
-            cands = from_hub
+            # نفس المقال بيتكرر في أكتر من صف في الصفحة — منفتحوش مرتين
+            seen_urls = set()
+            cands = []
+            for c in from_hub:
+                if c["url"] in seen_urls:
+                    continue
+                seen_urls.add(c["url"])
+                cands.append(c)
         elif pool:
             cands = []   # الصفحات الثابتة اشتغلت ومفيش مقال للمحافظة دي — مش محتاجين محرك بحث
         else:
@@ -467,6 +474,7 @@ def news_govs(prev_govs, today, report):
                 STATS[c["domain"]]["candidates"] += 1
         chosen = None
         rejected = 0
+        valid = []
         for c in cands:
             d = c["domain"]
             try:
@@ -500,8 +508,16 @@ def news_govs(prev_govs, today, report):
             if age > MAX_BACK_DAYS:
                 report.append((gov, c["url"], "مرفوض: المقال بتاريخ %s (أقدم من %d يوم)" % (adate, MAX_BACK_DAYS))); rejected += 1
                 continue
-            chosen = (c, items, adate, cut_at)
-            break
+            valid.append((c, items, adate, cut_at))
+            continue
+        # مفيش «أول مقال سليم» — بنختار الأحدث، ولو في أكتر من مقال بنفس اليوم بناخد الأوسع
+        # (عشان مقال فاكهة بس ما يمسحش قايمة خضروات وفاكهة كاملة من نفس اليوم)
+        if valid:
+            valid.sort(key=lambda v: (v[2], len(v[1])), reverse=True)
+            chosen = valid[0]
+            if len(valid) > 1:
+                report.append((gov, valid[0][0]["url"], "اخترت الأوسع من %d مقال سليم (%d صنف)" % (
+                    len(valid), len(valid[0][1]))))
         old = prev_govs.get(gov, {})
         if not chosen:
             if gov in prev_govs:
