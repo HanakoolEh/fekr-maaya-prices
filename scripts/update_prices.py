@@ -174,6 +174,8 @@ NAMES = [
 
 AR_D = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 MAX_BACK_DAYS = 2
+# أقصى عمر نقبل بعده استبدال قايمة أوسع بقايمة أضيق (أيام)
+NARROW_KEEP_DAYS = 7
 NEWS_MAX_SECONDS = int(os.environ.get("PRICE_NEWS_MAX_SECONDS", "420"))
 NEWS_UA = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
@@ -531,6 +533,19 @@ def news_govs(prev_govs, today, report):
             govs[gov] = old
             report.append((gov, c["url"], "نفس اليوم أو أقدم — مفيش تغيير"))
             continue
+        # ممنوع نستبدل قايمة أوسع بقايمة أضيق (مقال فاكهة بس مكان قايمة خضروات وفاكهة)
+        # إلا لو القايمة القديمة عدّت ٧ أيام — ساعتها الأحدث أولى حتى لو أضيق.
+        old_items_now = old.get("items") or {}
+        if old_items_now and len(items) < len(old_items_now):
+            try:
+                gap = (date.fromisoformat(adate) - date.fromisoformat(old["date"])).days
+            except Exception:
+                gap = 99
+            if gap <= NARROW_KEEP_DAYS:
+                govs[gov] = old
+                report.append((gov, c["url"], "رفضت الاستبدال: الجديد أضيق (%d < %d) والقديم %d يوم" % (
+                    len(items), len(old_items_now), gap)))
+                continue
         changes = dict(old.get("changes", {}))
         for cid, v in items.items():
             ov = (old.get("items") or {}).get(cid)
