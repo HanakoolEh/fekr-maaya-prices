@@ -535,37 +535,73 @@
       "dropped_from": "يُذكر أن الأسعار تزيد قليلًا في مطروح عن الأسعار بالمحافظات الأخرى، بسبب ارتفاع "
     },
     "الأقصر": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "type": "تجزئة",
-      "src": "youm7.com",
-      "url": "https://www.youm7.com/story/2026/12/31/أسعار-الفاكهة-فى-الأقصر-اليوم-الخميس-31-ديسمبر-2026/7674948",
+      "src": "almasryalyoum.com",
+      "url": "https://www.almasryalyoum.com/news/details/4454309",
       "items": {
-        "mandarin": 20.0,
-        "orange": 30.0,
-        "banana": 50.0,
-        "strawberry": 40.0,
-        "cantaloupe": 50.0,
-        "persimmon": 60.0,
-        "mango": 80.0,
-        "corn": 70.0,
-        "guava": 30.0,
-        "pomegranate": 55.0,
-        "grapes": 50.0,
-        "apple": 80.0
+        "tomato": 30.0,
+        "potato": 20.0,
+        "cabbage": 40.0,
+        "cucumber": 25.0,
+        "lemon": 40.0,
+        "onion": 30.0,
+        "carrot": 20.0,
+        "zucchini": 25.0,
+        "green_beans": 40.0,
+        "peas": 60.0,
+        "spinach": 30.0,
+        "taro": 30.0,
+        "eggplant": 15.0,
+        "pepper": 15.0,
+        "corn": 50.0,
+        "beet": 30.0,
+        "sweet_potato": 20.0,
+        "garlic": 50.0,
+        "banana": 30.0,
+        "guava": 25.0,
+        "dates": 30.0,
+        "grapes": 25.0,
+        "mandarin": 30.0,
+        "strawberry": 80.0,
+        "orange": 25.0,
+        "pomegranate": 50.0,
+        "persimmon": 50.0,
+        "mango": 70.0,
+        "chili": 120.0,
+        "apple": 150.0
       },
       "dates": {
-        "mandarin": "2026-12-31",
-        "orange": "2026-12-31",
-        "banana": "2026-12-31",
-        "strawberry": "2026-12-31",
-        "cantaloupe": "2026-12-31",
-        "persimmon": "2026-12-31",
-        "mango": "2026-12-31",
-        "corn": "2026-12-31",
-        "guava": "2026-12-31",
-        "pomegranate": "2026-12-31",
-        "grapes": "2026-12-31",
-        "apple": "2026-12-31"
+        "tomato": "2027-01-01",
+        "potato": "2027-01-01",
+        "cabbage": "2027-01-01",
+        "cucumber": "2027-01-01",
+        "lemon": "2027-01-01",
+        "onion": "2027-01-01",
+        "carrot": "2027-01-01",
+        "zucchini": "2027-01-01",
+        "green_beans": "2027-01-01",
+        "peas": "2027-01-01",
+        "spinach": "2027-01-01",
+        "taro": "2027-01-01",
+        "eggplant": "2027-01-01",
+        "pepper": "2027-01-01",
+        "corn": "2027-01-01",
+        "beet": "2027-01-01",
+        "sweet_potato": "2027-01-01",
+        "garlic": "2027-01-01",
+        "banana": "2027-01-01",
+        "guava": "2027-01-01",
+        "dates": "2027-01-01",
+        "grapes": "2027-01-01",
+        "mandarin": "2027-01-01",
+        "strawberry": "2027-01-01",
+        "orange": "2027-01-01",
+        "pomegranate": "2027-01-01",
+        "persimmon": "2027-01-01",
+        "mango": "2027-01-01",
+        "chili": "2027-01-01",
+        "apple": "2027-01-01"
       },
       "changes": {
         "tomato": {
@@ -584,59 +620,59 @@
           "date": "2026-12-25"
         },
         "mandarin": {
-          "from": 30.0,
-          "to": 20.0,
-          "date": "2026-12-29"
+          "from": 20.0,
+          "to": 30.0,
+          "date": "2027-01-01"
         },
         "orange": {
-          "from": 25.0,
-          "to": 30.0,
-          "date": "2026-12-29"
+          "from": 30.0,
+          "to": 25.0,
+          "date": "2027-01-01"
         },
         "banana": {
-          "from": 30.0,
-          "to": 50.0,
-          "date": "2026-12-29"
+          "from": 50.0,
+          "to": 30.0,
+          "date": "2027-01-01"
         },
         "strawberry": {
-          "from": 100.0,
-          "to": 40.0,
-          "date": "2026-12-29"
+          "from": 40.0,
+          "to": 80.0,
+          "date": "2027-01-01"
         },
         "persimmon": {
-          "from": 50.0,
-          "to": 60.0,
-          "date": "2026-12-29"
+          "from": 60.0,
+          "to": 50.0,
+          "date": "2027-01-01"
         },
         "mango": {
-          "from": 70.0,
-          "to": 80.0,
-          "date": "2026-12-29"
+          "from": 80.0,
+          "to": 70.0,
+          "date": "2027-01-01"
         },
         "corn": {
-          "from": 50.0,
-          "to": 70.0,
-          "date": "2026-12-29"
+          "from": 70.0,
+          "to": 50.0,
+          "date": "2027-01-01"
         },
         "guava": {
-          "from": 25.0,
-          "to": 30.0,
-          "date": "2026-12-29"
+          "from": 30.0,
+          "to": 25.0,
+          "date": "2027-01-01"
         },
         "pomegranate": {
-          "from": 50.0,
-          "to": 55.0,
-          "date": "2026-12-29"
+          "from": 55.0,
+          "to": 50.0,
+          "date": "2027-01-01"
         },
         "grapes": {
-          "from": 25.0,
-          "to": 50.0,
-          "date": "2026-12-29"
+          "from": 50.0,
+          "to": 25.0,
+          "date": "2027-01-01"
         },
         "apple": {
-          "from": 70.0,
-          "to": 80.0,
-          "date": "2026-12-31"
+          "from": 80.0,
+          "to": 150.0,
+          "date": "2027-01-01"
         },
         "cucumber": {
           "from": 22.5,
@@ -744,5 +780,5 @@
   "source": "أسعار المحافظات: قوائم يومية منشورة",
   "source_url": "http://www.agriprice.gov.eg/local-prices",
   "schema": 1,
-  "checked_at": "2027-01-01T10:21:12+00:00"
+  "checked_at": "2027-01-01T17:07:30+00:00"
 }
