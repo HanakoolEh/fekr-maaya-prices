@@ -176,6 +176,8 @@ AR_D = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 MAX_BACK_DAYS = 2
 # أقصى عمر نقبل بعده استبدال قايمة أوسع بقايمة أضيق (أيام)
 NARROW_KEEP_DAYS = 7
+# لو قايمة المحافظة أقدم من كده (أيام) ومفيش مرشح من صفحات الأقسام، نجرّب البحث بالاسم
+SEARCH_FALLBACK_DAYS = 1
 NEWS_MAX_SECONDS = int(os.environ.get("PRICE_NEWS_MAX_SECONDS", "420"))
 NEWS_UA = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
@@ -458,6 +460,7 @@ def news_govs(prev_govs, today, report):
             if gov in prev_govs:
                 govs[gov] = prev_govs[gov]
             continue
+        old_prev = prev_govs.get(gov, {})
         from_hub = [c for c in pool if gov in c["title"]]
         if from_hub:
             # نفس المقال بيتكرر في أكتر من صف في الصفحة — منفتحوش مرتين
@@ -469,7 +472,19 @@ def news_govs(prev_govs, today, report):
                 seen_urls.add(c["url"])
                 cands.append(c)
         elif pool:
-            cands = []   # الصفحات الثابتة اشتغلت ومفيش مقال للمحافظة دي — مش محتاجين محرك بحث
+            cands = []   # الصفحات الثابتة اشتغلت ومفيش مقال للمحافظة دي
+            # بس لو قايمة المحافظة بقت قديمة (أكتر من يوم) يبقى محتاجين البحث بالاسم
+            # عشان محافظة زي مطروح مقالها بينزل الضهر وبيختفي من صفحات الأقسام قبل تشغيل المسا
+            stale_days = 99
+            if old_prev.get("date"):
+                try:
+                    stale_days = (today - date.fromisoformat(old_prev["date"])).days
+                except Exception:
+                    stale_days = 99
+            if stale_days > SEARCH_FALLBACK_DAYS:
+                cands = search_articles("%s أسعار الخضروات والفاكهة اليوم" % gov)
+                for c in cands:
+                    STATS[c["domain"]]["candidates"] += 1
         else:
             cands = search_articles("%s أسعار الخضروات والفاكهة اليوم" % gov)
             for c in cands:
